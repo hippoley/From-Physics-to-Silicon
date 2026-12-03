@@ -1,0 +1,40 @@
+# From Physics to Silicon · 八问造芯
+
+**Build intuition, not just vocabulary. 从物理现象重建计算与制造。**
+
+Eight browser-native experiments connect energy, amplification, robustness, state, computation, integration, fabrication and resolution. No installation, API key, or backend required.
+
+## Play / 开始实验
+Open index.html locally. To publish: Settings → Pages → Deploy from a branch → main / root. Each lab has a prediction, sliders, a live plot, mechanism, derivation, counterexample and challenge. Progress is self-reported.
+
+| Lab | Model | Transfer |
+|---|---|---|
+| 01 Energy | Ohm's law and power | power supplies, heat |
+| 02 Amplification | clipped small-signal model | audio, sensors |
+| 03 Robustness | static negative feedback | control, error sensitivity |
+| 04 State | RC dynamics | memory, timing |
+| 05 Computation | four-bit accumulator | ALU, register, CPU |
+| 06 Integration | CMOS switching power | chip power and thermal budget |
+| 07 Fabrication | Gaussian blur + resist threshold | lithography, imaging |
+| 08 Resolution | Rayleigh scaling | DUV/EUV, inverse design |
+
+## Evidence / 验证
+Run node test.cjs. Numerical checks are not industrial validation or browser certification.
+
+## Scope
+Original educational content, not a reproduction of CODE or industrial process simulation. Chinese lessons with English section labels; full English translation is not yet included.
+
+## Study sources
+- [CODE interactive companion](https://codehiddenlanguage.com/)
+- [MIT OpenCourseWare](https://ocw.mit.edu/)
+- [CircuitJS1](https://github.com/sharpie7/circuitjs1)
+- [Nand2Tetris](https://www.nand2tetris.org/)
+- [SkyWater PDK](https://github.com/google/skywater-pdk)
+- [Chris Mack lithography textbook](https://www.lithoguru.com/textbook/)
+- [OpenILT](https://github.com/OpenOPC/OpenILT)
+
+## Contribute
+Submit reproducible counterexamples, improved models or new experiments with equations, units, assumptions and reference cases.
+
+## Roadmap
+SPICE validation, gate-level CPU, PDK-backed layout, Fourier optics and inverse lithography, English translations.
