@@ -4,3 +4,5 @@ require('./energy.test.cjs');
 require('./chapter.test.cjs');
 
 require('./rail.test.cjs');
+
+require('./pdn.test.cjs');
