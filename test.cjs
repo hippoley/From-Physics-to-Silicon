@@ -6,3 +6,5 @@ require('./chapter.test.cjs');
 require('./rail.test.cjs');
 
 require('./pdn.test.cjs');
+
+require('./rlc.test.cjs');

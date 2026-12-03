@@ -44,3 +44,5 @@ SPICE validation, gate-level CPU, PDK-backed layout, Fourier optics and inverse 
 
 ### Chapter 01 reading workspace
 [Markdown textbook](chapters/01-energy.md) · [Interactive three-pane workspace](chapters/01-energy.html). The embedded Markdown snapshot permits offline reading; parity is checked by `node chapter.test.cjs`. Update the embedded JSON whenever editing the Markdown.
+
+Chapter 01 now includes DC, RC pulse, PDN frequency and RLC step labs. The RLC test independently compares a numerical Fourier integral against the frequency-domain model and checks energy conservation. No measured hardware or browser certification yet.
