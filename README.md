@@ -41,3 +41,6 @@ SPICE validation, gate-level CPU, PDK-backed layout, Fourier optics and inverse 
 
 ## Deep dive / 深度章节
 - [01 Energy: charge, field, circuit and conservation](chapters/01-energy.html) — interactive switch, source resistance, energy balance, maximum power and numeric challenge. Run `node energy.test.cjs`.
+
+### Chapter 01 reading workspace
+[Markdown textbook](chapters/01-energy.md) · [Interactive three-pane workspace](chapters/01-energy.html). The embedded Markdown snapshot permits offline reading; parity is checked by `node chapter.test.cjs`. Update the embedded JSON whenever editing the Markdown.
