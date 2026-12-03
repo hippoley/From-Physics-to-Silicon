@@ -38,3 +38,6 @@ Submit reproducible counterexamples, improved models or new experiments with equ
 
 ## Roadmap
 SPICE validation, gate-level CPU, PDK-backed layout, Fourier optics and inverse lithography, English translations.
+
+## Deep dive / 深度章节
+- [01 Energy: charge, field, circuit and conservation](chapters/01-energy.html) — interactive switch, source resistance, energy balance, maximum power and numeric challenge. Run `node energy.test.cjs`.
