@@ -2,3 +2,5 @@ const assert=require('node:assert/strict');const {LABS}=require('./models.js');a
 require('./energy.test.cjs');
 
 require('./chapter.test.cjs');
+
+require('./rail.test.cjs');
