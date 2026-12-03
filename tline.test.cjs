@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict');const {line}=require('./tline.js');const p={vs:1,rs:10,rl:100,z0:50,length:.3,velocity:1.5e8};const a=line(p),d=a.delay;const near=(x,y,tol=1e-10)=>assert.ok(Math.abs(x-y)<tol,`${x} != ${y}`);
+near(d,2e-9);near(a.at(.9*d).v,0);near(a.at(1.1*d).v,10/9);near(a.at(3.1*d).v,70/81);near(a.at(101*d).v,10/11);near(a.at(1.1*d).v/a.at(1.1*d).i,100);near(a.at(.1*d,0).v+p.rs*a.at(.1*d,0).i,1);
+for(const rs of [0,10,50,100])for(const rl of [0,10,50,100,1000]){const b=line({...p,rs,rl});for(const t of [.1,1.1,3.1,7.1,13.1]){const s=b.at(t*d,0),e=b.at(t*d);near(s.v+rs*s.i,1);near(e.v,rl*e.i);}}
+const matched=line({...p,rl:50});near(matched.at(1.1*d).v,5/6);near(matched.at(9.1*d).v,5/6);const short=line({...p,rl:0});near(short.at(3.1*d).v,0);assert.throws(()=>line({...p,length:0}));console.log('PASS: causal propagation, reflection series, terminal boundary conditions, matched/short load and DC convergence');

@@ -46,3 +46,5 @@ SPICE validation, gate-level CPU, PDK-backed layout, Fourier optics and inverse 
 [Markdown textbook](chapters/01-energy.md) · [Interactive three-pane workspace](chapters/01-energy.html). The embedded Markdown snapshot permits offline reading; parity is checked by `node chapter.test.cjs`. Update the embedded JSON whenever editing the Markdown.
 
 Chapter 01 now includes DC, RC pulse, PDN frequency and RLC step labs. The RLC test independently compares a numerical Fourier integral against the frequency-domain model and checks energy conservation. No measured hardware or browser certification yet.
+
+Chapter 01 also covers ideal transmission-line reflections and propagation delay. Run `node tline.test.cjs` for boundary-condition checks. SPICE comparison is provided separately via `node spice/compare.cjs` (requires ngspice); it is not a hardware measurement.

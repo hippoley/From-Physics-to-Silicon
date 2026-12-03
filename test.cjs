@@ -8,3 +8,5 @@ require('./rail.test.cjs');
 require('./pdn.test.cjs');
 
 require('./rlc.test.cjs');
+
+require('./tline.test.cjs');
