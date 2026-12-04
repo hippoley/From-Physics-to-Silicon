@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "PDN-STEP-001",
+  "description": "Ideal RC supply transient; external solver compatibility is not assumed.",
+  "units": "SI",
+  "model": {
+    "sourceVoltage": 1,
+    "pathResistance": 0.08,
+    "capacitance": 0.0001,
+    "initialLoadCurrent": 0.1,
+    "finalLoadCurrent": 1
+  },
+  "initialCondition": "DC equilibrium before ideal instantaneous load step at t=0",
+  "observations": [
+    {
+      "quantity": "nodeVoltage",
+      "timeSeconds": 0,
+      "expected": 0.992,
+      "absoluteTolerance": 0.0001
+    },
+    {
+      "quantity": "nodeVoltage",
+      "timeSeconds": 0.000005,
+      "expected": 0.9585388228533673,
+      "absoluteTolerance": 0.0001
+    },
+    {
+      "quantity": "nodeVoltage",
+      "timeSeconds": 0.00005,
+      "expected": 0.9201389926978084,
+      "absoluteTolerance": 0.0001
+    }
+  ],
+  "limitations": [
+    "Ideal current load",
+    "No ESR, ESL or regulator feedback",
+    "Analytical reference only; external simulator replay not yet verified"
+  ],
+  "referenceNetlist": "pdn-step.cir"
+}
