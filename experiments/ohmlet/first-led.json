@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "First LED - 5 V / 330 ohm",
+  "board": "standard",
+  "components": [
+    {
+      "id": "PS1",
+      "type": "power_supply",
+      "params": {
+        "voltage": 5
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "params": {
+        "resistance": 330
+      },
+      "holes": [
+        "a10",
+        "a15"
+      ]
+    },
+    {
+      "id": "D1",
+      "type": "led",
+      "params": {
+        "color": "red"
+      },
+      "holes": [
+        "b15",
+        "b20"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "id": "w1",
+      "from": "PS1:+",
+      "to": "c10",
+      "color": "red"
+    },
+    {
+      "id": "w2",
+      "from": "PS1:-",
+      "to": "c20",
+      "color": "black"
+    }
+  ]
+}
