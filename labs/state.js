@@ -1,0 +1,6 @@
+/* Versioned, bounded share state. No executable payloads. */
+(function(root){'use strict';const spec={lc:{cap:[1,100,1],ind:[1,100,1],phase:[0,1,.005]}};
+function validate(lab,state){if(!Object.hasOwn(spec,lab)||!state||typeof state!=='object'||Array.isArray(state))throw Error('invalid lab state');const rules=spec[lab];if(Object.keys(state).length!==Object.keys(rules).length)throw Error('unexpected keys');const out={};for(const [key,[lo,hi,step]] of Object.entries(rules)){const x=state[key];if(typeof x!=='number'||!Number.isFinite(x)||x<lo||x>hi||Math.abs((x-lo)/step-Math.round((x-lo)/step))>1e-8)throw Error('invalid '+key);out[key]=x}return out}
+function encode(lab,state){return '#state='+encodeURIComponent(JSON.stringify({v:1,lab,state:validate(lab,state)}))}
+function decode(lab,hash){if(!hash.startsWith('#state='))return null;if(hash.length>2048)throw Error('state too long');const obj=JSON.parse(decodeURIComponent(hash.slice(7)));if(!obj||obj.v!==1||obj.lab!==lab||Object.keys(obj).length!==3)throw Error('unsupported state');return validate(lab,obj.state)}
+const api={encode,decode};if(typeof module==='object'&&module.exports)module.exports=api;else root.LabState=api})(globalThis);
