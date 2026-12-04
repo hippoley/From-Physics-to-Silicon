@@ -16,6 +16,8 @@ Start with this question. Predict the answer, change the circuit, inspect the wa
 
 [Electric Field Sandbox / 电场沙盒](labs/field.html) — open locally after cloning. Drag two source charges and the probe, toggle the potential heatmap, and discover why zero potential does not imply zero electric field. No dependencies. Run `node labs/field.test.cjs` for six invariant checks.
 
+[Inside Copper / 铜线内部](labs/drude.html) — reverse the field, explore electron drift and scattering, and derive Ohm's law from the classical Drude model. The animation is illustrative; quantitative outputs use SI units.
+
 [Chip Rescue / 芯片救援](chapters/01-energy.html#mission-lab) — launch a simulated compute workload, change supply resistance and decoupling, and inspect the voltage waveform.
 
 [Wire Lab / 自由接线挑战](labs/wire.html) — connect terminals to light an LED, diagnose reversed polarity, missing current limiting and direct shorts. Restricted educational topology model, not a general breadboard simulator. Run `node labs/wire.test.cjs`.
