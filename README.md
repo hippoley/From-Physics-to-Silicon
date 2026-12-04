@@ -102,6 +102,10 @@ Found a wrong prediction, confusing diagram, missing assumption, or a more usefu
 
 You do not need to write code to contribute. A reproducible counterexample is valuable.
 
+## Download and play offline / 下载即玩
+
+The [Offline lab package workflow](https://github.com/hippoley/From-Physics-to-Silicon/actions/workflows/offline.yml) builds a ZIP after numerical and static-site checks. Open a successful run and download the `physics-to-silicon-offline` artifact (GitHub sign-in may be required), extract the entire archive, then follow [OFFLINE.md](OFFLINE.md). Artifacts expire after 30 days. A permanent release and anonymous download are not yet established.
+
 ## Run or publish
 
 Open `index.html` locally. To publish: Settings → Pages → Build and deployment → Source: GitHub Actions. The `Publish lab portal` workflow runs numerical checks and builds an allowlisted static site with `node scripts/build-site.cjs` before deployment. The expected Pages address is `https://hippoley.github.io/From-Physics-to-Silicon/`; availability is not yet verified. For local HTTP preview, run `node scripts/build-site.cjs` then `python -m http.server 8000 --directory _site` and open `http://localhost:8000/`. The chapter workspace embeds a Markdown snapshot for offline use; update its embedded JSON whenever editing the Markdown.
