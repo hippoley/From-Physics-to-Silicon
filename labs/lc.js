@@ -1,0 +1,2 @@
+/* Ideal isolated LC oscillator, SI units, initial current zero. */
+(function(root){'use strict';function solve({L,C,V0,t}){if(![L,C,V0,t].every(Number.isFinite)||L<=0||C<=0||t<0)throw Error('invalid LC parameters');const omega=1/Math.sqrt(L*C),phase=omega*t,v=V0*Math.cos(phase),i=V0*Math.sqrt(C/L)*Math.sin(phase),electric=C*v*v/2,magnetic=L*i*i/2;return{v,i,electric,magnetic,total:electric+magnetic,frequency:omega/(2*Math.PI),period:2*Math.PI/omega}}const api={solve};if(typeof module==='object'&&module.exports)module.exports=api;else root.LC=api})(globalThis);
