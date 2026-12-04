@@ -12,6 +12,12 @@ Start with this question. Predict the answer, change the circuit, inspect the wa
 
 **30-second experiment:** Download or clone this repository, open `chapters/01-energy.html` in your browser, and compare 80 mΩ and 20 mΩ supply paths. Then change the capacitance. Observe which change fixes steady-state voltage and which only buys time. The links above point to source files on GitHub, not a verified hosted demo.
 
+## Start here: play with invisible forces
+
+[Electric Field Sandbox / 电场沙盒](labs/field.html) — open locally after cloning. Drag two source charges and the probe, toggle the potential heatmap, and discover why zero potential does not imply zero electric field. No dependencies. Run `node labs/field.test.cjs` for six invariant checks.
+
+[Chip Rescue / 芯片救援](chapters/01-energy.html#mission-lab) — launch a simulated compute workload, change supply resistance and decoupling, and inspect the voltage waveform.
+
 ## Eight questions, one journey
 
 | Lab | Question | Model | Transfer |
