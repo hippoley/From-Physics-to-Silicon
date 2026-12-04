@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "lab": "wire",
+  "initial": {
+    "voltage": 5,
+    "res": 330,
+    "wires": [
+      [
+        "P",
+        "N"
+      ]
+    ]
+  },
+  "goal": "led-current-budget"
+}
