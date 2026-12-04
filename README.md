@@ -104,7 +104,7 @@ You do not need to write code to contribute. A reproducible counterexample is va
 
 ## Run or publish
 
-Open `index.html` locally. To publish with GitHub Pages: Settings → Pages → Deploy from a branch → main / root. The chapter workspace embeds a Markdown snapshot for offline use; update its embedded JSON whenever editing the Markdown.
+Open `index.html` locally. To publish: Settings → Pages → Build and deployment → Source: GitHub Actions. The `Publish lab portal` workflow runs numerical checks and builds an allowlisted static site with `node scripts/build-site.cjs` before deployment. The expected Pages address is `https://hippoley.github.io/From-Physics-to-Silicon/`; availability is not yet verified. For local HTTP preview, run `node scripts/build-site.cjs` then `python -m http.server 8000 --directory _site` and open `http://localhost:8000/`. The chapter workspace embeds a Markdown snapshot for offline use; update its embedded JSON whenever editing the Markdown.
 
 ## Scope and roadmap
 
