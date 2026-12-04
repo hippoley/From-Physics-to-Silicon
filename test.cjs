@@ -18,3 +18,5 @@ require('./experiments/verify.test.cjs');
 require('./labs/drude.test.cjs');
 
 require('./labs/lc.test.cjs');
+
+require('./labs/state.test.cjs');
