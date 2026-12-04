@@ -20,3 +20,5 @@ require('./labs/drude.test.cjs');
 require('./labs/lc.test.cjs');
 
 require('./labs/state.test.cjs');
+
+require('./labs/challenge.test.cjs');
