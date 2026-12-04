@@ -48,6 +48,18 @@ Chapter 01 includes DC, RC pulse, PDN frequency, RLC step and ideal transmission
 
 Browser regression: `npm install --no-save playwright@1.51.1`, `npx playwright install chromium firefox`, `node browser.test.cjs`. CI uploads viewport screenshots. Automated checks do not replace human visual review. No measured hardware or browser certification is claimed.
 
+## Reproduce one experiment
+
+[PDN-STEP-001 SPICE netlist](experiments/pdn-step.cir) · [Public reproduction challenge #1](https://github.com/hippoley/From-Physics-to-Silicon/issues/1)
+
+```sh
+ngspice -b experiments/pdn-step.cir
+```
+
+Ideal instantaneous-step reference: 0.958538823 V at 5 µs after the step, 0.920 V at steady state. The netlist uses a 1 ns ramp rather than an instantaneous step, so a small discrepancy is expected. The reference was computed analytically; the new netlist has not yet been independently executed.
+
+The local HTML entry supports `#lab-1` through `#lab-8` for direct lab navigation.
+
 ## Help us break a model
 
 Found a wrong prediction, confusing diagram, missing assumption, or a more useful engineering example? [Open an issue](https://github.com/hippoley/From-Physics-to-Silicon/issues/new) with:
