@@ -1,0 +1,11 @@
+* From Physics to Silicon - challenge #1
+* Ideal 1 V rail, 80 milliohm path, 100 uF shunt, 0.1 A -> 1 A
+* Start at DC equilibrium, then step at 1 us with 1 ns rise.
+Vrail src 0 DC 1
+Rpath src out 0.08
+Cdec out 0 100u
+Iload out 0 PWL(0 0.1 1u 0.1 1.001u 1 100u 1)
+.tran 10n 100u 0 10n
+.meas tran v5 FIND v(out) AT=6.001u
+.meas tran vfinal FIND v(out) AT=100u
+.end
