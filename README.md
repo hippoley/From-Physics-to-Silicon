@@ -70,6 +70,8 @@ The local HTML entry supports `#lab-1` through `#lab-8` for direct lab navigatio
 
 ## Simulator interoperability / 跨仿真器实验
 
+[First LED for Ohmlet](experiments/ohmlet/first-led.json) · [Import and measurement guide](experiments/ohmlet/README.md). A version-1 layout candidate based on the upstream documented format; import and execution remain unverified. Compare the nonlinear LED model with our fixed-drop approximation.
+
 [PDN-STEP-001 measurement fixture](experiments/pdn-step.json) defines initial conditions, SI quantities, time-indexed observations and absolute tolerances independently of a UI. It is an analytical reference, not a verified third-party simulator import.
 
 [Ohmlet upstream discussion #1](https://github.com/JENW1N/ohmlet/issues/1) — we asked about version-pinned simulation adapters and time-indexed observations. No upstream endorsement or integration is claimed.
