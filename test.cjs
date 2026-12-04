@@ -10,3 +10,7 @@ require('./pdn.test.cjs');
 require('./rlc.test.cjs');
 
 require('./tline.test.cjs');
+
+require('./labs/field.test.cjs');
+require('./labs/wire.test.cjs');
+require('./experiments/verify.test.cjs');
