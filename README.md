@@ -1,30 +1,76 @@
-# From Physics to Silicon · 八问造芯
+# From Physics to Silicon
 
-**Build intuition, not just vocabulary. 从物理现象重建计算与制造。**
+**Don't memorize electronics. Discover it.**
 
-Eight browser-native experiments connect energy, amplification, robustness, state, computation, integration, fabrication and resolution. No installation, API key, or backend required.
+从电场到芯片：用可操作的实验、数学推导和反例重建电子工程直觉。
 
-## Play / 开始实验
-Open index.html locally. To publish: Settings → Pages → Deploy from a branch → main / root. Each lab has a prediction, sliders, a live plot, mechanism, derivation, counterexample and challenge. Progress is self-reported.
+[Start the labs / 开始实验](index.html) · [Deep dive: power integrity / 深入第一章](chapters/01-energy.html) · [Read the textbook / 阅读教材](chapters/01-energy.md)
 
-| Lab | Model | Transfer |
-|---|---|---|
-| 01 Energy | Ohm's law and power | power supplies, heat |
-| 02 Amplification | clipped small-signal model | audio, sensors |
-| 03 Robustness | static negative feedback | control, error sensitivity |
-| 04 State | RC dynamics | memory, timing |
-| 05 Computation | four-bit accumulator | ALU, register, CPU |
-| 06 Integration | CMOS switching power | chip power and thermal budget |
-| 07 Fabrication | Gaussian blur + resist threshold | lithography, imaging |
-| 08 Resolution | Rayleigh scaling | DUV/EUV, inverse design |
+> Why can a chip powered at 1 V fail when more computation units switch on? Can a capacitor fix it forever?
 
-## Evidence / 验证
-Run node test.cjs. Numerical checks are not industrial validation or browser certification.
+Start with this question. Predict the answer, change the circuit, inspect the waveform, then derive the model. No API key or backend required.
 
-## Scope
-Original educational content, not a reproduction of CODE or industrial process simulation. Chinese lessons with English section labels; full English translation is not yet included.
+**30-second experiment:** Download or clone this repository, open `chapters/01-energy.html` in your browser, and compare 80 mΩ and 20 mΩ supply paths. Then change the capacitance. Observe which change fixes steady-state voltage and which only buys time. The links above point to source files on GitHub, not a verified hosted demo.
 
-## Study sources
+## Eight questions, one journey
+
+| Lab | Question | Model | Transfer |
+|---|---|---|---|
+| 01 Energy | Why does a chip lose voltage? | Ohm's law, power | Power integrity |
+| 02 Amplification | How can a small signal control a larger one? | Clipped small-signal model | Audio, sensors |
+| 03 Robustness | Why does feedback help? | Static negative feedback | Control |
+| 04 State | Can a circuit remember? | RC dynamics | Memory, timing |
+| 05 Computation | How does state become computation? | Four-bit accumulator | ALU, CPU |
+| 06 Integration | Why do chips get hot? | CMOS switching power | Thermal budget |
+| 07 Fabrication | How does light become a pattern? | Gaussian blur + resist threshold | Lithography |
+| 08 Resolution | What limits feature size? | Rayleigh scaling | DUV/EUV |
+
+## How to learn
+
+**Predict → Play → Derive → Verify → Break → Transfer**
+
+Each lab offers a prediction, parameter controls, live plot, mechanism, derivation, counterexample and challenge. Progress is self-reported. Analytical demonstrations are not substitutes for transistor-level simulation or measured hardware.
+
+## Evidence before claims
+
+Run from the repository root:
+
+```sh
+node test.cjs
+node energy.test.cjs
+node chapter.test.cjs
+node tline.test.cjs
+```
+
+Optional independent simulator comparison: `node spice/compare.cjs` (requires ngspice).
+
+Chapter 01 includes DC, RC pulse, PDN frequency, RLC step and ideal transmission-line labs. RLC checks compare a numerical Fourier integral with the frequency-domain model and check energy conservation. Markdown snapshot parity is checked by the chapter test.
+
+Browser regression: `npm install --no-save playwright@1.51.1`, `npx playwright install chromium firefox`, `node browser.test.cjs`. CI uploads viewport screenshots. Automated checks do not replace human visual review. No measured hardware or browser certification is claimed.
+
+## Help us break a model
+
+Found a wrong prediction, confusing diagram, missing assumption, or a more useful engineering example? [Open an issue](https://github.com/hippoley/From-Physics-to-Silicon/issues/new) with:
+
+- Lab and parameter values
+- Your predicted result and why
+- Observed result (screenshot, equation, simulator output or measurement)
+- A minimal reproduction and proposed correction, if available
+
+You do not need to write code to contribute. A reproducible counterexample is valuable.
+
+## Run or publish
+
+Open `index.html` locally. To publish with GitHub Pages: Settings → Pages → Deploy from a branch → main / root. The chapter workspace embeds a Markdown snapshot for offline use; update its embedded JSON whenever editing the Markdown.
+
+## Scope and roadmap
+
+Original educational content, not a reproduction of CODE or an industrial process simulator. Chinese lessons with English section labels; full English translation is not yet included.
+
+Next: SPICE validation, gate-level CPU, PDK-backed layout, Fourier optics, inverse lithography and English translations.
+
+## Further reading
+
 - [CODE interactive companion](https://codehiddenlanguage.com/)
 - [MIT OpenCourseWare](https://ocw.mit.edu/)
 - [CircuitJS1](https://github.com/sharpie7/circuitjs1)
@@ -32,22 +78,3 @@ Original educational content, not a reproduction of CODE or industrial process s
 - [SkyWater PDK](https://github.com/google/skywater-pdk)
 - [Chris Mack lithography textbook](https://www.lithoguru.com/textbook/)
 - [OpenILT](https://github.com/OpenOPC/OpenILT)
-
-## Contribute
-Submit reproducible counterexamples, improved models or new experiments with equations, units, assumptions and reference cases.
-
-## Roadmap
-SPICE validation, gate-level CPU, PDK-backed layout, Fourier optics and inverse lithography, English translations.
-
-## Deep dive / 深度章节
-- [01 Energy: charge, field, circuit and conservation](chapters/01-energy.html) — interactive switch, source resistance, energy balance, maximum power and numeric challenge. Run `node energy.test.cjs`.
-
-### Chapter 01 reading workspace
-[Markdown textbook](chapters/01-energy.md) · [Interactive three-pane workspace](chapters/01-energy.html). The embedded Markdown snapshot permits offline reading; parity is checked by `node chapter.test.cjs`. Update the embedded JSON whenever editing the Markdown.
-
-Chapter 01 now includes DC, RC pulse, PDN frequency and RLC step labs. The RLC test independently compares a numerical Fourier integral against the frequency-domain model and checks energy conservation. No measured hardware or browser certification yet.
-
-Chapter 01 also covers ideal transmission-line reflections and propagation delay. Run `node tline.test.cjs` for boundary-condition checks. SPICE comparison is provided separately via `node spice/compare.cjs` (requires ngspice); it is not a hardware measurement.
-
-### Presentation QA
-The chapter uses offline native MathML for selected key derivations, with Markdown source parity. Browser regression: `npm install --no-save playwright@1.51.1`, `npx playwright install chromium firefox`, `node browser.test.cjs`. CI uploads viewport screenshots. Automated checks do not replace human visual review.
