@@ -18,7 +18,7 @@ Start with this question. Predict the answer, change the circuit, inspect the wa
 
 [Inside Copper / 铜线内部](labs/drude.html) — reverse the field, explore electron drift and scattering, and derive Ohm's law from the classical Drude model. The animation is illustrative; quantitative outputs use SI units.
 
-[Energy Exchange / 电磁储能](labs/lc.html) — play or scrub the LC oscillation, inspect capacitor polarity, current and energy conservation. Ideal lossless model with schematic field visualization.
+[Energy Exchange / 电磁储能](labs/lc.html) — play or scrub the LC oscillation, inspect capacitor polarity, current and energy conservation. Ideal lossless model with schematic field visualization. Use Generate experiment link to share a versioned snapshot of capacitance, inductance and phase. Hosted links require a working deployment; local file URLs are machine-specific.
 
 [Chip Rescue / 芯片救援](chapters/01-energy.html#mission-lab) — launch a simulated compute workload, change supply resistance and decoupling, and inspect the voltage waveform.
 
