@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),{verify}=require('./verify.cjs'),f=require('./pdn-step.json');
+const m={experimentId:f.id,solver:'synthetic test only',observations:f.observations.map(o=>({quantity:o.quantity,timeSeconds:o.timeSeconds,value:o.expected}))};
+assert.equal(verify(f,m).status,'PASS');
+assert.equal(verify(f,{...m,observations:m.observations.slice(1)}).status,'UNRESOLVED');
+assert.equal(verify(f,{...m,observations:m.observations.map((o,i)=>i===1?{...o,value:o.value+.01}:o)}).status,'FAIL');
+assert.throws(()=>verify(f,{...m,observations:[...m.observations,m.observations[0]]}));
+assert.throws(()=>verify(f,{...m,experimentId:'wrong'}));
+assert.throws(()=>verify(f,{...m,observations:[...m.observations,{quantity:'other',timeSeconds:0,value:1}]}));
+assert.throws(()=>verify(f,{...m,observations:[{...m.observations[0],value:NaN}]}));
+console.log('PASS: 7 measurement contract checks');
