@@ -14,3 +14,5 @@ require('./tline.test.cjs');
 require('./labs/field.test.cjs');
 require('./labs/wire.test.cjs');
 require('./experiments/verify.test.cjs');
+
+require('./labs/drude.test.cjs');
