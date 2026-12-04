@@ -24,6 +24,10 @@ Start with this question. Predict the answer, change the circuit, inspect the wa
 
 [Wire Lab / 自由接线挑战](labs/wire.html) — connect terminals to light an LED, diagnose reversed polarity, missing current limiting and direct shorts. Restricted educational topology model, not a general breadboard simulator. Run `node labs/wire.test.cjs`. Generate experiment links to preserve supply voltage, resistance and wire topology, including intentional faults. Local file links are machine-specific; hosted sharing requires deployment.
 
+## Open challenge library / 开放挑战库
+
+[CH-001](challenges/short.json) · [CH-002](challenges/reverse.json) · [CH-003](challenges/overcurrent.json). Download or copy the JSON into Wire Lab's custom challenge importer, diagnose, then repair. Run `node challenges/catalog.test.cjs` to replay all three fixtures with the restricted teaching solver. These are not independent hardware or SPICE validation.
+
 ## Eight questions, one journey
 
 | Lab | Question | Model | Transfer |
