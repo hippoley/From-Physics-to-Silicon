@@ -74,6 +74,17 @@ The local HTML entry supports `#lab-1` through `#lab-8` for direct lab navigatio
 
 [Ohmlet upstream discussion #1](https://github.com/JENW1N/ohmlet/issues/1) — we asked about version-pinned simulation adapters and time-indexed observations. No upstream endorsement or integration is claimed.
 
+### Verify your own measurements
+
+Run `node experiments/verify.cjs experiments/pdn-step.json measurements.json`.
+A measurement envelope contains `experimentId`, a non-empty `solver` label, and `observations` with `quantity`, `timeSeconds`, and `value`. Use SI units and exactly the fixture observation times. Exit codes: 0 PASS, 1 FAIL, 2 UNRESOLVED or invalid input. The report records the fixture SHA-256. This checks numerical agreement, not solver identity or provenance.
+
+```sh
+node test.cjs
+```
+
+The unified test entry now includes the field, wiring and measurement-contract regressions.
+
 ## Help us break a model
 
 Found a wrong prediction, confusing diagram, missing assumption, or a more useful engineering example? [Open an issue](https://github.com/hippoley/From-Physics-to-Silicon/issues/new) with:
