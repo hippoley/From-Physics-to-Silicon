@@ -18,6 +18,8 @@ Start with this question. Predict the answer, change the circuit, inspect the wa
 
 [Chip Rescue / 芯片救援](chapters/01-energy.html#mission-lab) — launch a simulated compute workload, change supply resistance and decoupling, and inspect the voltage waveform.
 
+[Wire Lab / 自由接线挑战](labs/wire.html) — connect terminals to light an LED, diagnose reversed polarity, missing current limiting and direct shorts. Restricted educational topology model, not a general breadboard simulator. Run `node labs/wire.test.cjs`.
+
 ## Eight questions, one journey
 
 | Lab | Question | Model | Transfer |
