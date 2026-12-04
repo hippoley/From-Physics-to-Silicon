@@ -18,6 +18,8 @@ Start with this question. Predict the answer, change the circuit, inspect the wa
 
 [Inside Copper / 铜线内部](labs/drude.html) — reverse the field, explore electron drift and scattering, and derive Ohm's law from the classical Drude model. The animation is illustrative; quantitative outputs use SI units.
 
+[Energy Exchange / 电磁储能](labs/lc.html) — play or scrub the LC oscillation, inspect capacitor polarity, current and energy conservation. Ideal lossless model with schematic field visualization.
+
 [Chip Rescue / 芯片救援](chapters/01-energy.html#mission-lab) — launch a simulated compute workload, change supply resistance and decoupling, and inspect the voltage waveform.
 
 [Wire Lab / 自由接线挑战](labs/wire.html) — connect terminals to light an LED, diagnose reversed polarity, missing current limiting and direct shorts. Restricted educational topology model, not a general breadboard simulator. Run `node labs/wire.test.cjs`.
