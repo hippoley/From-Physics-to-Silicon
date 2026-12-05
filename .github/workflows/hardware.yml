@@ -19,6 +19,8 @@ jobs:
           node-version: '22'
       - run: sudo apt-get update && sudo apt-get install -y iverilog yosys
       - run: node hardware/detector.test.cjs
+      - run: node hardware/generate-vectors.cjs --check
+      - run: node hardware/verify-serial.test.cjs
       - run: node hardware/compare.cjs
       - run: |
           mkdir -p hardware-evidence
