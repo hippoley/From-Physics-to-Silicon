@@ -116,7 +116,7 @@ describe('external educational fixture', () => {
   const cap=input.components.find((c:any)=>c.id==='D1')
   cap.id='C1';cap.type='capacitor';cap.params={capacitance:C}
   cap.holes=['b20','b25']
-  input.components.push({id:'L1',type:'inductor',params:{inductance:L},holes:['a15','a20']})
+  input.components.push({id:'L1',type:'inductor',params:{inductance:L},holes:['b15','a20']})
   input.wires.find((w:any)=>w.id==='w2').to='c25'
   const checked=validateLayout(input)
   expect(checked.ok,JSON.stringify(checked.errors)).toBe(true)
