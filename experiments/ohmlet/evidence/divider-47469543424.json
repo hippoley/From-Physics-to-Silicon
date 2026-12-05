@@ -1,0 +1,35 @@
+{
+  "sourceRun": 47469543424,
+  "upstreamRevision": "02a5a72183d1630ff3d52a122414f44feb47fcce",
+  "source": "DIVIDER_SWEEP stdout",
+  "timeSeconds": 0.05,
+  "points": [
+    {
+      "r1": 1000,
+      "r2": 1000,
+      "terminalVolts": 4.999975000062499,
+      "outputVolts": 2.4999862500381247,
+      "predictedVolts": 2.4999875000312497,
+      "voltageResidual": -0.0000012499931250076202,
+      "currentResidualAmps": 2.4999862496995207e-9
+    },
+    {
+      "r1": 1000,
+      "r2": 2200,
+      "terminalVolts": 4.999984374975195,
+      "outputVolts": 3.4374868945232073,
+      "predictedVolts": 3.4374892577954466,
+      "voltageResidual": -0.0000023632722392363803,
+      "currentResidualAmps": 3.437486893872674e-9
+    },
+    {
+      "r1": 2200,
+      "r2": 1000,
+      "terminalVolts": 4.999984374993946,
+      "outputVolts": 1.562494042970953,
+      "predictedVolts": 1.562495117185608,
+      "voltageResidual": -0.0000010742146550057896,
+      "currentResidualAmps": 1.5624940436550355e-9
+    }
+  ]
+}
