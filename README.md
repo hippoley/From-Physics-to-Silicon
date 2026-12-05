@@ -16,6 +16,8 @@ Start with this question. Predict the answer, change the circuit, inspect the wa
 
 **30-second experiment:** Download or clone this repository, open `chapters/01-energy.html` in your browser, and compare 80 mΩ and 20 mΩ supply paths. Then change the capacitance. Observe which change fixes steady-state voltage and which only buys time. The links above point to source files on GitHub, not a verified hosted demo.
 
+**[发明任务 01 · 信号猎手 / Signal hunter](labs/invention.html)** — 下载完整仓库后在浏览器打开；设计并验证因果滤波检测器。 / Open locally after downloading the complete repository; design and validate a causal event detector. GitHub source view is not a live demo.
+
 ## Play now / 如何真正打开交互实验
 
 **GitHub source links are not live demos. / GitHub 源码链接不是在线交互页面。**
