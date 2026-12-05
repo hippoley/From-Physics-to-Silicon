@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       UPSTREAM_REVISION: 02a5a72183d1630ff3d52a122414f44feb47fcce
