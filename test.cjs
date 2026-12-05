@@ -24,3 +24,5 @@ require('./labs/state.test.cjs');
 require('./labs/challenge.test.cjs');
 
 require('./challenges/catalog.test.cjs');
+
+require('./scripts/check-evidence.test.cjs');
