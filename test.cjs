@@ -34,3 +34,5 @@ require('./labs/invention.test.cjs');
 require('./hardware/detector.test.cjs');
 
 require('./labs/fifo.test.cjs');
+
+require('./labs/pipeline.test.cjs');

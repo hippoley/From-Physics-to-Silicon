@@ -4,11 +4,13 @@ on:
     paths:
       - 'hardware/**'
       - 'labs/fifo.js'
+      - 'labs/pipeline.js'
       - '.github/workflows/hardware.yml'
   pull_request:
     paths:
       - 'hardware/**'
       - 'labs/fifo.js'
+      - 'labs/pipeline.js'
       - '.github/workflows/hardware.yml'
   workflow_dispatch:
 jobs:
@@ -25,6 +27,7 @@ jobs:
       - run: node hardware/verify-serial.test.cjs
       - run: node hardware/compare.cjs
       - run: node hardware/fifo-compare.cjs
+      - run: node hardware/chain-compare.cjs
       - run: |
           mkdir -p hardware-evidence
           yosys -Q -T -p 'read_verilog -sv hardware/detector.sv; hierarchy -check -top detector; synth -top detector; check -assert; stat; write_json hardware-evidence/detector-netlist.json' | tee hardware-evidence/synthesis.log
@@ -32,6 +35,7 @@ jobs:
           yosys -Q -T -p 'read_verilog -sv hardware/fifo.sv; chparam -set ELASTIC 1 fifo; hierarchy -check -top fifo; synth -top fifo; check -assert; stat; write_json hardware-evidence/fifo-elastic-netlist.json' | tee hardware-evidence/fifo-elastic-synthesis.log
           node hardware/fifo-bench.cjs hardware-evidence/fifo-benchmark.json
           node hardware/fifo-netlist.cjs hardware-evidence/fifo-netlist.json hardware-evidence/fifo-elastic-netlist.json hardware-evidence/fifo-netlist-comparison.json
+          yosys -Q -T -p 'read_verilog -sv hardware/fifo.sv hardware/fifo-chain.sv; hierarchy -check -top fifo_chain; synth -flatten -top fifo_chain; check -assert; stat; write_json hardware-evidence/chain-netlist.json' | tee hardware-evidence/chain-synthesis.log
         shell: bash
       - uses: actions/upload-artifact@v4
         with:
