@@ -1,8 +1,10 @@
 # From Physics to Silicon
 
-**Don't memorize electronics. Discover it.**
+**Don't memorize electronics. Discover it. / 不要背诵电子工程，亲手发现它。**
 
 从零基础到独立发明电子系统，再到可验证的芯片设计。以真实创造任务驱动必要的物理、数学、电路、计算与制造知识，而非复制学科目录。
+
+From zero experience to independent electronic invention and verifiable chip design. Real invention tasks drive the physics, mathematics, circuits, computation and manufacturing you need.
 
 **[Invention-first charter / 创造能力纲领](VISION.md)** — our goal is independent design and transfer, not course completion. The existing labs are foundations; the full invention-to-silicon route and learner advantage are not yet demonstrated.
 
@@ -14,7 +16,24 @@ Start with this question. Predict the answer, change the circuit, inspect the wa
 
 **30-second experiment:** Download or clone this repository, open `chapters/01-energy.html` in your browser, and compare 80 mΩ and 20 mΩ supply paths. Then change the capacitance. Observe which change fixes steady-state voltage and which only buys time. The links above point to source files on GitHub, not a verified hosted demo.
 
-## Start here: play with invisible forces
+## Play now / 如何真正打开交互实验
+
+**GitHub source links are not live demos. / GitHub 源码链接不是在线交互页面。**
+
+[Download an offline build / 下载离线实验包](https://github.com/hippoley/From-Physics-to-Silicon/actions/runs/47475848210) → sign in if required → download `physics-to-silicon-offline` → extract all files → open `index.html`.
+
+登录后下载构建产物，完整解压，用电脑浏览器打开首页。上述已成功运行的历史构建包含六个实验入口；不保证永久可下载。在线 Pages 部署尚未验证。
+
+| Entry / 入口 | Actual interaction / 实际交互 |
+|---|---|
+| [Field / 电场](labs/field.html) | Move charges / 拖动电荷 |
+| [Copper / 铜线](labs/drude.html) | Change field and scattering / 调节电场与散射 |
+| [Wiring / 接线](labs/wire.html) | Connect and repair / 接线及排故 |
+| [LC / 储能](labs/lc.html) | Scrub oscillation phase / 调节振荡相位 |
+| [Chip rescue / 芯片救援](chapters/01-energy.html#mission-lab) | Change supply constraints / 改变供电约束 |
+| [Evidence / 证据](labs/evidence.html) | Replay recorded simulations / 回放实际仿真记录 |
+
+## Start here / 从看不见的力量开始
 
 [Electric Field Sandbox / 电场沙盒](labs/field.html) — open locally after cloning. Drag two source charges and the probe, toggle the potential heatmap, and discover why zero potential does not imply zero electric field. No dependencies. Run `node labs/field.test.cjs` for six invariant checks.
 
@@ -30,26 +49,28 @@ Start with this question. Predict the answer, change the circuit, inspect the wa
 
 [CH-001](challenges/short.json) · [CH-002](challenges/reverse.json) · [CH-003](challenges/overcurrent.json). Download or copy the JSON into Wire Lab's custom challenge importer, diagnose, then repair. Run `node challenges/catalog.test.cjs` to replay all three fixtures with the restricted teaching solver. These are not independent hardware or SPICE validation.
 
-## Eight questions, one journey
+## Eight questions, one journey / 八个问题，一条创造路径
 
 | Lab | Question | Model | Transfer |
 |---|---|---|---|
-| 01 Energy | Why does a chip lose voltage? | Ohm's law, power | Power integrity |
-| 02 Amplification | How can a small signal control a larger one? | Clipped small-signal model | Audio, sensors |
-| 03 Robustness | Why does feedback help? | Static negative feedback | Control |
-| 04 State | Can a circuit remember? | RC dynamics | Memory, timing |
-| 05 Computation | How does state become computation? | Four-bit accumulator | ALU, CPU |
-| 06 Integration | Why do chips get hot? | CMOS switching power | Thermal budget |
-| 07 Fabrication | How does light become a pattern? | Gaussian blur + resist threshold | Lithography |
-| 08 Resolution | What limits feature size? | Rayleigh scaling | DUV/EUV |
+| 01 Energy 能量 | Why does a chip lose voltage? 为什么芯片掉压？ | Ohm's law, power 欧姆定律与功率 | Power integrity 电源完整性 |
+| 02 Amplification 放大 | How can a small signal control a larger one? 小信号如何控制大信号？ | Clipped small-signal model 限幅小信号模型 | Audio, sensors 音频与传感 |
+| 03 Robustness 鲁棒性 | Why does feedback help? 反馈为何有效？ | Static negative feedback 静态负反馈 | Control 控制 |
+| 04 State 状态 | Can a circuit remember? 电路能记忆吗？ | RC dynamics RC 动态 | Memory, timing 记忆与时序 |
+| 05 Computation 计算 | How does state become computation? 状态如何变成计算？ | Four-bit accumulator 四位累加器 | ALU, CPU 运算单元与处理器 |
+| 06 Integration 集成 | Why do chips get hot? 芯片为何发热？ | CMOS switching power CMOS 切换功耗 | Thermal budget 热预算 |
+| 07 Fabrication 制造 | How does light become a pattern? 光如何形成图案？ | Gaussian blur + resist threshold 高斯模糊与胶阈值 | Lithography 光刻 |
+| 08 Resolution 分辨率 | What limits feature size? 什么限制最小特征尺寸？ | Rayleigh scaling 瑞利尺度关系 | DUV/EUV 深紫外与极紫外 |
 
-## How to learn
+## How to learn / 如何学习
 
 **Predict → Play → Derive → Verify → Break → Transfer**
 
+**预测 → 操作 → 推导 → 验证 → 制造反例 → 迁移**
+
 Each lab offers a prediction, parameter controls, live plot, mechanism, derivation, counterexample and challenge. Progress is self-reported. Analytical demonstrations are not substitutes for transistor-level simulation or measured hardware.
 
-## Evidence before claims
+## Evidence before claims / 证据先于结论
 
 Run from the repository root:
 
@@ -66,7 +87,7 @@ Chapter 01 includes DC, RC pulse, PDN frequency, RLC step and ideal transmission
 
 Browser regression: `npm install --no-save playwright@1.51.1`, `npx playwright install chromium firefox`, `node browser.test.cjs`. CI uploads viewport screenshots. Automated checks do not replace human visual review. No measured hardware or browser certification is claimed.
 
-## Reproduce one experiment
+## Reproduce one experiment / 独立复现实验
 
 [PDN-STEP-001 SPICE netlist](experiments/pdn-step.cir) · [Public reproduction challenge #1](https://github.com/hippoley/From-Physics-to-Silicon/issues/1)
 
@@ -86,7 +107,7 @@ The local HTML entry supports `#lab-1` through `#lab-8` for direct lab navigatio
 
 [Ohmlet upstream discussion #1](https://github.com/JENW1N/ohmlet/issues/1) — we asked about version-pinned simulation adapters and time-indexed observations. No upstream endorsement or integration is claimed.
 
-### Verify your own measurements
+### Verify your own measurements / 验证自己的测量结果
 
 Run `node experiments/verify.cjs experiments/pdn-step.json measurements.json`.
 A measurement envelope contains `experimentId`, a non-empty `solver` label, and `observations` with `quantity`, `timeSeconds`, and `value`. Use SI units and exactly the fixture observation times. Exit codes: 0 PASS, 1 FAIL, 2 UNRESOLVED or invalid input. The report records the fixture SHA-256. This checks numerical agreement, not solver identity or provenance.
@@ -97,7 +118,7 @@ node test.cjs
 
 The unified test entry now includes the field, wiring and measurement-contract regressions.
 
-## Help us break a model
+## Help us break a model / 欢迎寻找反例
 
 Found a wrong prediction, confusing diagram, missing assumption, or a more useful engineering example? [Open an issue](https://github.com/hippoley/From-Physics-to-Silicon/issues/new) with:
 
@@ -112,17 +133,17 @@ You do not need to write code to contribute. A reproducible counterexample is va
 
 The [Offline lab package workflow](https://github.com/hippoley/From-Physics-to-Silicon/actions/workflows/offline.yml) builds a ZIP after numerical and static-site checks. Open a successful run and download the `physics-to-silicon-offline` artifact (GitHub sign-in may be required), extract the entire archive, then follow [OFFLINE.md](OFFLINE.md). Artifacts expire after 30 days. A permanent release and anonymous download are not yet established.
 
-## Run or publish
+## Run or publish / 运行与发布
 
 Open `index.html` locally. To publish: Settings → Pages → Build and deployment → Source: GitHub Actions. The `Publish lab portal` workflow runs numerical checks and builds an allowlisted static site with `node scripts/build-site.cjs` before deployment. The expected Pages address is `https://hippoley.github.io/From-Physics-to-Silicon/`; availability is not yet verified. For local HTTP preview, run `node scripts/build-site.cjs` then `python -m http.server 8000 --directory _site` and open `http://localhost:8000/`. The chapter workspace embeds a Markdown snapshot for offline use; update its embedded JSON whenever editing the Markdown.
 
-## Scope and roadmap
+## Scope and roadmap / 范围与路线
 
-Original educational content, not a reproduction of CODE or an industrial process simulator. Chinese lessons with English section labels; full English translation is not yet included.
+Original educational content, not a reproduction of CODE or an industrial process simulator. Bilingual documentation is being migrated incrementally; lesson and interface translation remains incomplete. / 正在逐步迁移至双语文档，教材与界面的完整翻译尚未完成。
 
 Next: invention mission 01 (weak noisy event detection with withheld tests), independent design assessment, RTL implementation of a selected useful function, PDK-backed layout, lithography models and an eligible fabrication/test route. Existing solver validation remains infrastructure rather than the curriculum itself.
 
-## Further reading
+## Further reading / 延伸阅读
 
 - [CODE interactive companion](https://codehiddenlanguage.com/)
 - [MIT OpenCourseWare](https://ocw.mit.edu/)
