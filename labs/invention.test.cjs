@@ -18,3 +18,5 @@ assert.deepEqual(I.detect([0,1,.45,.2,1],1,.5,.1).armedTrace,[1,0,0,1,0]);
 const step=I.detect([1,1,1,1],2,.5,.1,'rc').filtered;step.forEach((v,i)=>assert.ok(Math.abs(v-(1-Math.exp(-(i+1)/2)))<1e-12));assert.throws(()=>I.detect([1],2,.5,.1,'unknown'));
 
 assert.equal(I.rcParts(4,2).tau,8);assert.equal(I.rcParts(8,1).tau,8);assert.equal(I.rcParts(1,.5).tau,.5);assert.throws(()=>I.rcParts(8,6));assert.throws(()=>I.detect([1],.5,.5,.1));assert.ok(Math.abs(I.detect([1],.5,.5,.1,'rc').filtered[0]-(1-Math.exp(-2)))<1e-12);const q1=I.rcProbe(1,.5,4,2),q2=I.rcProbe(1,.5,8,1);assert.equal(q1.current,2*q2.current);assert.equal(q1.energy,2*q2.energy);
+
+const hp=I.detect([1,1,1,1],2,.5,.1,'highpass').filtered;hp.forEach((v,i)=>{assert.ok(Math.abs(v-Math.exp(-(i+1)/2))<1e-12);assert.ok(Math.abs(v+step[i]-1)<1e-12)});assert.deepEqual(I.rcProbe(1,.5,4,2,'highpass'),I.rcProbe(1,.5,4,2));assert.equal(I.rcProbe(1,.25,4,2,'highpass').energy,.5*2e-6*.75*.75);
