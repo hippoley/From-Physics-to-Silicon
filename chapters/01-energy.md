@@ -64,6 +64,9 @@ This is one engineering reason for power planes, multilayer interconnects, short
 
 ## 04 从直流走向动态：电容争取的是时间 / From DC to dynamics: a capacitor buys time
 
+![电容争取时间：相同稳态、不同跌落速度 / Same final voltage, different droop rates](figures/rc-time.svg)
+
+
 电源 Vs 通过路径电阻 R 向负载节点供电，节点并联理想电容 C。假设负载为理想电流源，从 I0 突然变化到 I1，忽略寄生电感与 ESR。
 
 A source Vs supplies a load node through resistance R, with an ideal capacitor C in parallel at the node. Assume an ideal load current source stepping from I0 to I1, neglecting parasitic inductance and ESR.
