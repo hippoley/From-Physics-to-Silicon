@@ -26,3 +26,5 @@ require('./labs/challenge.test.cjs');
 require('./challenges/catalog.test.cjs');
 
 require('./scripts/check-evidence.test.cjs');
+
+require('./experiments/layer-check.test.cjs');
