@@ -30,3 +30,5 @@ require('./scripts/check-evidence.test.cjs');
 require('./experiments/layer-check.test.cjs');
 
 require('./labs/invention.test.cjs');
+
+require('./hardware/detector.test.cjs');
