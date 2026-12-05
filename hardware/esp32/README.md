@@ -13,7 +13,14 @@ idf.py -p PORT flash monitor
 ```
 Replace PORT with the actual serial port. Do not connect external analog signals for this test.
 
-预期输出 / Expected: SIGNAL_HUNTER_BEGIN v1, ten RECORD lines, SIGNAL_HUNTER_END. Each RECORD contains index, sum, armed, event. Trigger at index 3; rearm at index 8; trigger at index 9 only if the rolling sum reaches 1480 (it does not for this sequence).
+预期输出 / Expected: SIGNAL_HUNTER_BEGIN v1, 25 RECORD lines, SIGNAL_HUNTER_END. Events at zero-based indices 4, 11, 19. / 事件索引为 4、11、19，统一输入来自 hardware/vectors.json。
+
+Save one complete plain serial capture as capture.txt and run from repository root: / 保存一次完整纯文本串口记录，在仓库根目录执行：
+```sh
+node hardware/generate-vectors.cjs --check
+node hardware/verify-serial.cjs capture.txt
+```
+Passing checks content, not physical provenance. / 内容一致性通过不等于实机来源已证明。
 
 Evidence gates: target compilation, physical board flash, captured serial comparison, calibrated ADC acquisition, jitter and power measurements. These are distinct; none is implied by host C tests. / 目标编译、烧录、串口记录验证、ADC 标定与时序功耗实测须分别验收。
 
