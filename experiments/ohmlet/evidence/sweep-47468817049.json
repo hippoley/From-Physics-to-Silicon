@@ -1,0 +1,116 @@
+{
+  "sourceRun": 47468817049,
+  "upstreamRevision": "02a5a72183d1630ff3d52a122414f44feb47fcce",
+  "timeSeconds": 0.05,
+  "source": "LED_SWEEP stdout",
+  "points": [
+    {
+      "voltage": 3,
+      "resistance": 680,
+      "currentAmps": 0.0018913012352189196,
+      "diodeCurrentAmps": 0.0018912995213226811,
+      "ledDropVolts": 1.7138962470087824,
+      "terminalVolts": 2.9999810869576478,
+      "idealAmps": 0.0014705882352941176,
+      "relativeDifference": 0.28608483994886535,
+      "currentResidualAmps": 1.713896238472734e-9,
+      "burned": false
+    },
+    {
+      "voltage": 3,
+      "resistance": 1000,
+      "currentAmps": 0.0013052655904697281,
+      "diodeCurrentAmps": 0.001305263895748372,
+      "ledDropVolts": 1.6947213568443669,
+      "terminalVolts": 2.999986947314095,
+      "idealAmps": 0.001,
+      "relativeDifference": 0.3052655904697281,
+      "currentResidualAmps": 1.6947213560877111e-9,
+      "burned": false
+    },
+    {
+      "voltage": 3,
+      "resistance": 2200,
+      "currentAmps": 0.0006111397585284005,
+      "diodeCurrentAmps": 0.0006111381030419751,
+      "ledDropVolts": 1.6554864198099335,
+      "terminalVolts": 2.9999938885724147,
+      "idealAmps": 0.00045454545454545455,
+      "relativeDifference": 0.34450746876248106,
+      "currentResidualAmps": 1.6554864253537013e-9,
+      "burned": false
+    },
+    {
+      "voltage": 5,
+      "resistance": 680,
+      "currentAmps": 0.004762220727573693,
+      "diodeCurrentAmps": 0.0047622189659313864,
+      "ledDropVolts": 1.761642282992613,
+      "terminalVolts": 4.999952377742725,
+      "idealAmps": 0.004411764705882353,
+      "relativeDifference": 0.07943669825003716,
+      "currentResidualAmps": 1.7616423068564369e-9,
+      "burned": false
+    },
+    {
+      "voltage": 5,
+      "resistance": 1000,
+      "currentAmps": 0.0032579527644136367,
+      "diodeCurrentAmps": 0.0032579510223989766,
+      "ledDropVolts": 1.7420146560087197,
+      "terminalVolts": 4.999967420422356,
+      "idealAmps": 0.003,
+      "relativeDifference": 0.08598425480454555,
+      "currentResidualAmps": 1.742014660126301e-9,
+      "burned": false
+    },
+    {
+      "voltage": 5,
+      "resistance": 2200,
+      "currentAmps": 0.0014991379463284843,
+      "diodeCurrentAmps": 0.001499136244446957,
+      "ledDropVolts": 1.7018815266478715,
+      "terminalVolts": 4.999985008570537,
+      "idealAmps": 0.0013636363636363637,
+      "relativeDifference": 0.09936782730755508,
+      "currentResidualAmps": 1.7018815274150861e-9,
+      "burned": false
+    },
+    {
+      "voltage": 9,
+      "resistance": 680,
+      "currentAmps": 0.010583765709874232,
+      "diodeCurrentAmps": 0.010583763906940815,
+      "ledDropVolts": 1.8029334795384238,
+      "terminalVolts": 8.999894162252902,
+      "idealAmps": 0.010294117647058823,
+      "relativeDifference": 0.0281372403877826,
+      "currentResidualAmps": 1.8029334171443256e-9,
+      "burned": false
+    },
+    {
+      "voltage": 9,
+      "resistance": 1000,
+      "currentAmps": 0.007216792371557851,
+      "diodeCurrentAmps": 0.0072167905884224,
+      "ledDropVolts": 1.7831354604284326,
+      "terminalVolts": 8.999927831986284,
+      "idealAmps": 0.007,
+      "relativeDifference": 0.03097033879397869,
+      "currentResidualAmps": 1.7831354509265096e-9,
+      "burned": false
+    },
+    {
+      "voltage": 9,
+      "resistance": 2200,
+      "currentAmps": 0.0032987765925228565,
+      "diodeCurrentAmps": 0.0032987748498643477,
+      "ledDropVolts": 1.7426585085937918,
+      "terminalVolts": 8.999967012144076,
+      "idealAmps": 0.003181818181818182,
+      "relativeDifference": 0.03675835765004059,
+      "currentResidualAmps": 1.7426585088159419e-9,
+      "burned": false
+    }
+  ]
+}
