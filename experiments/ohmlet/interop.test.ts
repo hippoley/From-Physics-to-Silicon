@@ -46,4 +46,30 @@ describe('external educational fixture', () => {
   for(const resistance of [680,1000,2200]){const rows=sweep.filter(x=>x.resistance===resistance);expect(rows[1].currentAmps).toBeGreaterThan(rows[0].currentAmps);expect(rows[2].currentAmps).toBeGreaterThan(rows[1].currentAmps)}
   console.log('LED_SWEEP '+JSON.stringify(sweep))
  })
+ it('replays a resistive divider with finite source impedance', () => {
+  const input=JSON.parse(readFileSync(process.env.FIXTURE_PATH!, 'utf8'))
+  const points=[]
+  for(const [r1,r2] of [[1000,1000],[1000,2200],[2200,1000]]) {
+   const layout=JSON.parse(JSON.stringify(input))
+   layout.name='Resistive divider'
+   const upper=layout.components.find((c:any)=>c.id==='R1')
+   upper.params.resistance=r1
+   const lower=layout.components.find((c:any)=>c.id==='D1')
+   lower.id='R2';lower.type='resistor';lower.params={resistance:r2}
+   const checked=validateLayout(layout)
+   expect(checked.ok,JSON.stringify(checked.errors)).toBe(true)
+   if(!checked.layout)throw new Error('Missing divider layout')
+   const sim=new SimEngine(checked.layout);sim.advance(.05)
+   const a=sim.netVoltage('a10'),b=sim.netVoltage('a15'),c=sim.netVoltage('b20')
+   const predicted=(a-c)*r2/(r1+r2), observed=b-c
+   const i1=(a-b)/r1,i2=(b-c)/r2
+   points.push({r1,r2,terminalVolts:a-c,outputVolts:observed,predictedVolts:predicted,voltageResidual:observed-predicted,currentResidualAmps:i1-i2})
+   writeFileSync(process.env.REPORT_PATH!+'.divider.json',JSON.stringify({upstreamRevision:process.env.UPSTREAM_REVISION,timeSeconds:.05,points},null,2))
+   expect([a,b,c,i1,i2].every(Number.isFinite)).toBe(true)
+   expect(Math.abs(observed-predicted)).toBeLessThan(1e-4)
+   expect(Math.abs(i1-i2)).toBeLessThan(1e-7)
+   expect(Math.abs(a-c-5)).toBeLessThan(.01)
+  }
+  console.log('DIVIDER_SWEEP '+JSON.stringify(points))
+ })
 })
