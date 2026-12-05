@@ -22,5 +22,28 @@ describe('external educational fixture', () => {
   expect(vb-vc).toBeGreaterThan(0)
   expect(tele.components.D1?.burned).not.toBe(true)
   expect(tele.components.D1?.ledBrightness ?? 0).toBeGreaterThan(.15)
+  // Independently reported diode current, not the same voltage-derived quantity.
+  expect(Math.abs(current-Math.abs(tele.components.D1?.current ?? NaN))).toBeLessThan(1e-5)
+  const sweep=[]
+  for (const voltage of [3,5,9]) for (const resistance of [680,1000,2200]) {
+   const layout=JSON.parse(JSON.stringify(input))
+   layout.components.find((c:any)=>c.id==='PS1').params.voltage=voltage
+   layout.components.find((c:any)=>c.id==='R1').params.resistance=resistance
+   const valid=validateLayout(layout)
+   expect(valid.ok, JSON.stringify(valid.errors)).toBe(true)
+   if(!valid.layout) throw new Error('Missing sweep layout')
+   const sim=new SimEngine(valid.layout);sim.advance(.05)
+   const a=sim.netVoltage('a10'),b=sim.netVoltage('a15'),c=sim.netVoltage('b20')
+   const i=(a-b)/resistance, diode=sim.telemetry().components.D1, ideal=(voltage-2)/resistance
+   const residual=Math.abs(i-Math.abs(diode?.current ?? NaN))
+   sweep.push({voltage,resistance,currentAmps:i,diodeCurrentAmps:diode?.current,ledDropVolts:b-c,terminalVolts:a-c,idealAmps:ideal,relativeDifference:(i-ideal)/ideal,currentResidualAmps:residual,burned:diode?.burned})
+   writeFileSync(process.env.REPORT_PATH!+'.sweep.json',JSON.stringify({upstreamRevision:process.env.UPSTREAM_REVISION,timeSeconds:.05,points:sweep},null,2))
+   expect([a,b,c,i,residual].every(Number.isFinite)).toBe(true)
+   expect(i).toBeGreaterThan(0);expect(i).toBeLessThan(.02)
+   expect(b-c).toBeGreaterThan(0);expect(diode?.burned).not.toBe(true)
+   expect(residual).toBeLessThan(1e-5)
+  }
+  for(const resistance of [680,1000,2200]){const rows=sweep.filter(x=>x.resistance===resistance);expect(rows[1].currentAmps).toBeGreaterThan(rows[0].currentAmps);expect(rows[2].currentAmps).toBeGreaterThan(rows[1].currentAmps)}
+  console.log('LED_SWEEP '+JSON.stringify(sweep))
  })
 })
