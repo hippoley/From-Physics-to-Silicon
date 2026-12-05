@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict'),{verify}=require('./verify-serial.cjs'),v=require('./vectors.json');
+const begin='SIGNAL_HUNTER_BEGIN v1',end='SIGNAL_HUNTER_END';
+const rows=v.expected.map(e=>'RECORD '+[e.index,e.sum,+e.armed,+e.event].join(' '));
+const capture=(rs=rows)=>[begin,...rs,end].join('\n');
+assert.equal(verify(capture()),25);
+assert.equal(verify('boot log\r\n'+capture().replaceAll('\n','\r\n')+'\r\nshutdown'),25);
+assert.throws(()=>verify(capture(rows.slice(1))));
+assert.throws(()=>verify(capture([...rows,rows[0]])));
+assert.throws(()=>verify(capture([rows[1],rows[0],...rows.slice(2)])));
+assert.throws(()=>verify(capture(rows.map((s,i)=>i===4?'RECORD 4 1479 0 1':s))));
+assert.throws(()=>verify(capture().replace(end,'')));
+assert.throws(()=>verify(capture()+'\n'+capture()));
+assert.throws(()=>verify(capture().replace(begin,'SIGNAL_HUNTER_BEGIN v2')));
+console.log('PASS: serial verifier accepts canonical capture and rejects missing, duplicate, reordered, corrupted, incomplete and wrong-version captures');
