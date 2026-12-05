@@ -1,11 +1,12 @@
 module fifo_replay;
  parameter DEPTH=4;
+ parameter ELASTIC=0;
  reg clk=0,reset=1,in_valid=0,out_ready=0;
  reg [7:0] in_data=0;
  wire in_ready,out_valid;
  wire [7:0] out_data;
  wire [$clog2(DEPTH+1)-1:0] count;
- fifo #(.DEPTH(DEPTH)) dut(.*);
+ fifo #(.DEPTH(DEPTH),.ELASTIC(ELASTIC)) dut(.*);
  always #5 clk=~clk;
  integer fd,rc,iv,od,byte_in;
  initial begin

@@ -14,3 +14,6 @@ Run: node hardware/fifo-compare.cjs (requires Node and Icarus Verilog). The comp
 
 No asynchronous clock crossing, physical network interface or timing closure is claimed.
 不涉及跨时钟域、物理网络接口或时序收敛。
+
+## Elastic mode / 弹性模式
+ELASTIC=1 permits input when full if an output transfers on that edge; no empty bypass. The producer must hold pending data during stalls. The combinational ready path can affect timing closure. / 满时若同拍读出则允许写入，空时仍不直通。发送端在阻塞时保持数据；组合反压路径可能影响时序。
