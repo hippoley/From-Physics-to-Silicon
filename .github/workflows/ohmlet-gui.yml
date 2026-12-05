@@ -1,0 +1,53 @@
+name: Ohmlet 3D UI probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/ohmlet/gui-probe.mjs'
+      - 'experiments/ohmlet/first-led.json'
+      - '.github/workflows/ohmlet-gui.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      UPSTREAM_REVISION: 02a5a72183d1630ff3d52a122414f44feb47fcce
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ours
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: JENW1N/ohmlet
+          ref: 02a5a72183d1630ff3d52a122414f44feb47fcce
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build upstream UI
+        working-directory: upstream
+        run: |
+          test "$(git rev-parse HEAD)" = "$UPSTREAM_REVISION"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npx --no-install playwright install --with-deps chromium
+      - name: Run browser probe
+        working-directory: upstream
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/gui-report"
+          npm run preview -- --host 127.0.0.1 --port 4173 > "$GITHUB_WORKSPACE/gui-report/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          cp ../ours/experiments/ohmlet/gui-probe.mjs ./gui-probe.mjs
+          FIXTURE_PATH="$GITHUB_WORKSPACE/ours/experiments/ohmlet/first-led.json" REPORT_DIR="$GITHUB_WORKSPACE/gui-report" node gui-probe.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ohmlet-gui-evidence
+          path: gui-report/
