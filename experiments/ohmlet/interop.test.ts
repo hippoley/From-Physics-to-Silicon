@@ -72,4 +72,40 @@ describe('external educational fixture', () => {
   }
   console.log('DIVIDER_SWEEP '+JSON.stringify(points))
  })
+ it('measures RC charging and timestep convergence', () => {
+  const input=JSON.parse(readFileSync(process.env.FIXTURE_PATH!, 'utf8'))
+  input.name='RC charging from zero initial state'
+  input.components.find((c:any)=>c.id==='R1').params.resistance=1000
+  const cap=input.components.find((c:any)=>c.id==='D1')
+  cap.id='C1';cap.type='capacitor';cap.params={capacitance:1e-5}
+  const checked=validateLayout(input)
+  expect(checked.ok,JSON.stringify(checked.errors)).toBe(true)
+  if(!checked.layout)throw new Error('Missing RC layout')
+  const tau=(1000+.01)*1e-5, runs=[]
+  for(const dt of [.001,.0005,.0001]){
+   const sim=new SimEngine(checked.layout), points=[]
+   let peakError=0,previous=0
+   for(let n=1;n<=Math.round(.05/dt);n++){
+    sim.step(dt)
+    if(n%Math.round(.005/dt)!==0)continue
+    const time=sim.telemetry().time
+    const actual=sim.netVoltage('a15')-sim.netVoltage('b20')
+    const continuous=5*(-Math.expm1(-time/tau))
+    const backwardEuler=5*(-Math.expm1(-n*Math.log1p(dt/tau)))
+    peakError=Math.max(peakError,Math.abs(actual-continuous))
+    points.push({timeSeconds:time,steps:n,actualVolts:actual,continuousVolts:continuous,backwardEulerVolts:backwardEuler,continuousResidualVolts:actual-continuous,discreteResidualVolts:actual-backwardEuler})
+    expect(Number.isFinite(actual)).toBe(true)
+    expect(actual).toBeGreaterThan(previous);expect(actual).toBeLessThan(5.001)
+    expect(Math.abs(time-n*dt)).toBeLessThan(1e-10)
+    expect(Math.abs(actual-backwardEuler)).toBeLessThan(.002)
+    previous=actual
+   }
+   runs.push({dtSeconds:dt,peakErrorVolts:peakError,points,issues:sim.telemetry().issues})
+   writeFileSync(process.env.REPORT_PATH!+'.rc.json',JSON.stringify({upstreamRevision:process.env.UPSTREAM_REVISION,sourceVolts:5,resistanceOhms:1000,sourceResistanceOhms:.01,capacitanceFarads:1e-5,tauSeconds:tau,runs},null,2))
+   expect(sim.telemetry().issues.filter(x=>/singular|converge|numerical error/i.test(x.message))).toHaveLength(0)
+  }
+  expect(runs[1].peakErrorVolts).toBeLessThan(runs[0].peakErrorVolts)
+  expect(runs[2].peakErrorVolts).toBeLessThan(runs[1].peakErrorVolts)
+  console.log('RC_CONVERGENCE '+JSON.stringify(runs))
+ })
 })
