@@ -17,6 +17,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: sudo apt-get update && sudo apt-get install -y iverilog yosys
       - run: node hardware/detector.test.cjs
       - run: node hardware/compare.cjs
+      - run: |
+          mkdir -p hardware-evidence
+          yosys -Q -T -p 'read_verilog -sv hardware/detector.sv; hierarchy -check -top detector; synth -top detector; check -assert; stat; write_json hardware-evidence/detector-netlist.json' | tee hardware-evidence/synthesis.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detector-synthesis
+          path: hardware-evidence/
