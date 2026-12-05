@@ -1,0 +1,372 @@
+{
+  "sourceRun": 47470954801,
+  "source": "RLC_ENERGY stdout",
+  "upstreamRevision": "02a5a72183d1630ff3d52a122414f44feb47fcce",
+  "sourceVolts": 5,
+  "resistanceOhms": 10,
+  "sourceResistanceOhms": 0.01,
+  "inductanceHenries": 0.1,
+  "capacitanceFarads": 0.00001,
+  "runs": [
+    {
+      "dtSeconds": 0.0002,
+      "initialEnergyJoules": 0.000125,
+      "ohmicLossJoules": 0.00004196222682441448,
+      "numericalLossJoules": 0.00008265131809776874,
+      "maxBalanceResidualJoules": 4.5001643551997525e-11,
+      "points": [
+        {
+          "timeSeconds": 0.0020000000000000005,
+          "capacitorVolts": 6.217903124925719,
+          "inductorAmps": 0.034714176517283424,
+          "referenceVolts": 6.217903585827606,
+          "referenceAmps": 0.03471417385004793,
+          "relativeEnergyJoules": 0.00006767014267217475,
+          "ohmicLossJoules": 0.000021284031410191097,
+          "numericalLossJoules": 0.00003604582698631507,
+          "balanceResidualJoules": -1.0686809171433186e-12
+        },
+        {
+          "timeSeconds": 0.004000000000000001,
+          "capacitorVolts": 7.113489504076408,
+          "inductorAmps": -0.019323953007182242,
+          "referenceVolts": 7.113489903308355,
+          "referenceAmps": -0.01932396460432139,
+          "relativeEnergyJoules": 0.00004100494741039508,
+          "ohmicLossJoules": 0.00002713935274168669,
+          "numericalLossJoules": 0.000056855659469709625,
+          "balanceResidualJoules": 4.037820860953783e-11
+        },
+        {
+          "timeSeconds": 0.0059999999999999975,
+          "capacitorVolts": 3.1435642300901825,
+          "inductorAmps": -0.008623688537941227,
+          "referenceVolts": 3.143563680136892,
+          "referenceAmps": -0.008623693465525028,
+          "relativeEnergyJoules": 0.000020950169038974232,
+          "ohmicLossJoules": 0.000035606650237659395,
+          "numericalLossJoules": 0.00006844314280534552,
+          "balanceResidualJoules": 3.791802085533792e-11
+        },
+        {
+          "timeSeconds": 0.007999999999999995,
+          "capacitorVolts": 4.8534630974951,
+          "inductorAmps": 0.015588822264492845,
+          "referenceVolts": 4.85346330178086,
+          "referenceAmps": 0.015588823585974326,
+          "relativeEnergyJoules": 0.000012257934298676045,
+          "ohmicLossJoules": 0.000038018946358509035,
+          "numericalLossJoules": 0.00007472308941384237,
+          "balanceResidualJoules": 2.9928972535421365e-11
+        },
+        {
+          "timeSeconds": 0.01,
+          "capacitorVolts": 6.1179991649905725,
+          "inductorAmps": -0.003863136548052431,
+          "referenceVolts": 6.117999778205767,
+          "referenceAmps": -0.0038631453157868213,
+          "relativeEnergyJoules": 0.000006995801864043009,
+          "ohmicLossJoules": 0.00003961291043602926,
+          "numericalLossJoules": 0.00007839124615531613,
+          "balanceResidualJoules": 4.154461160938566e-11
+        },
+        {
+          "timeSeconds": 0.012000000000000005,
+          "capacitorVolts": 4.459465324778259,
+          "inductorAmps": -0.006552612207113908,
+          "referenceVolts": 4.459465016033302,
+          "referenceAmps": -0.006552620018459384,
+          "relativeEnergyJoules": 0.0000036077250124262743,
+          "ohmicLossJoules": 0.000041024906119626244,
+          "numericalLossJoules": 0.00008036732537457345,
+          "balanceResidualJoules": 4.3493374049866085e-11
+        },
+        {
+          "timeSeconds": 0.01400000000000001,
+          "capacitorVolts": 4.676726356637338,
+          "inductorAmps": 0.005804329930380539,
+          "referenceVolts": 4.676726318059456,
+          "referenceAmps": 0.0058043294830692465,
+          "relativeEnergyJoules": 0.000002207041539500416,
+          "ohmicLossJoules": 0.000041314972056046954,
+          "numericalLossJoules": 0.00008147794826141685,
+          "balanceResidualJoules": 3.8143035781192276e-11
+        },
+        {
+          "timeSeconds": 0.016000000000000014,
+          "capacitorVolts": 5.481727754293894,
+          "inductorAmps": 0.0004272307173598241,
+          "referenceVolts": 5.481728240804265,
+          "referenceAmps": 0.0004272250305328888,
+          "relativeEnergyJoules": 0.0000011694344505779823,
+          "ohmicLossJoules": 0.00004171611281334153,
+          "numericalLossJoules": 0.00008211441169719094,
+          "balanceResidualJoules": 4.103888955823542e-11
+        },
+        {
+          "timeSeconds": 0.018000000000000002,
+          "capacitorVolts": 4.912321855461539,
+          "inductorAmps": -0.003478306741012905,
+          "referenceVolts": 4.912321817592034,
+          "referenceAmps": -0.0034783145487736525,
+          "relativeEnergyJoules": 6.433681743773269e-7,
+          "ohmicLossJoules": 0.00004190239414242399,
+          "numericalLossJoules": 0.00008245419452313384,
+          "balanceResidualJoules": 4.3160064836845514e-11
+        },
+        {
+          "timeSeconds": 0.01999999999999999,
+          "capacitorVolts": 4.779863166287454,
+          "inductorAmps": 0.0016977234590714214,
+          "referenceVolts": 4.779863082648142,
+          "referenceAmps": 0.0016977206112452846,
+          "relativeEnergyJoules": 3.864143749589978e-7,
+          "ohmicLossJoules": 0.00004196222682441448,
+          "numericalLossJoules": 0.00008265131809776874,
+          "balanceResidualJoules": 4.070285779158699e-11
+        }
+      ],
+      "issues": []
+    },
+    {
+      "dtSeconds": 0.0001,
+      "initialEnergyJoules": 0.000125,
+      "ohmicLossJoules": 0.00006138271235420865,
+      "numericalLossJoules": 0.00006112037980851486,
+      "maxBalanceResidualJoules": 6.515502205009472e-11,
+      "points": [
+        {
+          "timeSeconds": 0.0020000000000000005,
+          "capacitorVolts": 6.447277872308786,
+          "inductorAmps": 0.03765742844263011,
+          "referenceVolts": 6.44727834734451,
+          "referenceAmps": 0.03765742608285006,
+          "relativeEnergyJoules": 0.0000813771620439636,
+          "ohmicLossJoules": 0.00002358174757979007,
+          "numericalLossJoules": 0.000020041091092834773,
+          "balanceResidualJoules": -7.165884469736549e-13
+        },
+        {
+          "timeSeconds": 0.0039999999999999975,
+          "capacitorVolts": 7.4172400766365225,
+          "inductorAmps": -0.024639297822529254,
+          "referenceVolts": 7.417240555432181,
+          "referenceAmps": -0.024639310596423127,
+          "relativeEnergyJoules": 0.000059569997799853455,
+          "ohmicLossJoules": 0.00003148471590645555,
+          "numericalLossJoules": 0.000033945236560679765,
+          "balanceResidualJoules": 4.973301123408023e-11
+        },
+        {
+          "timeSeconds": 0.006000000000000003,
+          "capacitorVolts": 2.4446107446674903,
+          "inductorAmps": -0.009215856720095833,
+          "referenceVolts": 2.4446099817256215,
+          "referenceAmps": -0.009215861623121659,
+          "relativeEnergyJoules": 0.00003689667198561097,
+          "ohmicLossJoules": 0.00004478877398992712,
+          "numericalLossJoules": 0.00004331450702604225,
+          "balanceResidualJoules": 4.6998419655293507e-11
+        },
+        {
+          "timeSeconds": 0.008000000000000007,
+          "capacitorVolts": 5.045580599551796,
+          "inductorAmps": 0.02260824681391381,
+          "referenceVolts": 5.045580872768803,
+          "referenceAmps": 0.02260825088803818,
+          "relativeEnergyJoules": 0.000025567029155219706,
+          "ohmicLossJoules": 0.000050017281650873935,
+          "numericalLossJoules": 0.000049415650630746484,
+          "balanceResidualJoules": 3.8563159874313146e-11
+        },
+        {
+          "timeSeconds": 0.009999999999999995,
+          "capacitorVolts": 6.689542529803763,
+          "inductorAmps": -0.008591806479221666,
+          "referenceVolts": 6.689543431315384,
+          "referenceAmps": -0.008591817876165624,
+          "relativeEnergyJoules": 0.000017963726728898265,
+          "ohmicLossJoules": 0.00005333567316734079,
+          "numericalLossJoules": 0.00005370054107019823,
+          "balanceResidualJoules": 5.903356271294612e-11
+        },
+        {
+          "timeSeconds": 0.011999999999999983,
+          "capacitorVolts": 3.8638612487953363,
+          "inductorAmps": -0.009590073105167938,
+          "referenceVolts": 3.863860581813784,
+          "referenceAmps": -0.009590082395733158,
+          "relativeEnergyJoules": 0.000011052531418067735,
+          "ohmicLossJoules": 0.0000574369624911946,
+          "numericalLossJoules": 0.00005651044500343244,
+          "balanceResidualJoules": 6.108730523783938e-11
+        },
+        {
+          "timeSeconds": 0.01399999999999997,
+          "capacitorVolts": 4.6065864370847125,
+          "inductorAmps": 0.012055714937686327,
+          "referenceVolts": 4.606586358009574,
+          "referenceAmps": 0.012055718865680227,
+          "relativeEnergyJoules": 0.000008040884290366166,
+          "ohmicLossJoules": 0.0000585722928461232,
+          "numericalLossJoules": 0.000058386769900639253,
+          "balanceResidualJoules": 5.296287138646964e-11
+        },
+        {
+          "timeSeconds": 0.01599999999999996,
+          "capacitorVolts": 6.021849581758527,
+          "inductorAmps": -0.0014354822571158907,
+          "referenceVolts": 6.021850493240486,
+          "referenceAmps": -0.00143548980535055,
+          "relativeEnergyJoules": 0.000005323913304225112,
+          "ohmicLossJoules": 0.000059980569257658154,
+          "numericalLossJoules": 0.00005969545664974,
+          "balanceResidualJoules": 6.078837673978215e-11
+        },
+        {
+          "timeSeconds": 0.017999999999999947,
+          "capacitorVolts": 4.596106209903413,
+          "inductorAmps": -0.007172308576566929,
+          "referenceVolts": 4.596105878906601,
+          "referenceAmps": -0.007172319404584135,
+          "relativeEnergyJoules": 0.0000033877514842677075,
+          "ohmicLossJoules": 0.00006107213457335584,
+          "numericalLossJoules": 0.000060540049632166507,
+          "balanceResidualJoules": 6.431020995546549e-11
+        },
+        {
+          "timeSeconds": 0.019999999999999934,
+          "capacitorVolts": 4.576727537261679,
+          "inductorAmps": 0.005658712246720758,
+          "referenceVolts": 4.576727267574207,
+          "referenceAmps": 0.005658713474790245,
+          "relativeEnergyJoules": 0.000002496849103122193,
+          "ohmicLossJoules": 0.00006138271235420865,
+          "numericalLossJoules": 0.00006112037980851486,
+          "balanceResidualJoules": 5.873415428602098e-11
+        }
+      ],
+      "issues": []
+    },
+    {
+      "dtSeconds": 0.00002,
+      "initialEnergyJoules": 0.000125,
+      "ohmicLossJoules": 0.00009423944728407737,
+      "numericalLossJoules": 0.000018907353929934758,
+      "maxBalanceResidualJoules": 1.0022566769709662e-10,
+      "points": [
+        {
+          "timeSeconds": 0.002000000000000004,
+          "capacitorVolts": 6.623753655237758,
+          "inductorAmps": 0.04046376487089687,
+          "referenceVolts": 6.623754135641396,
+          "referenceAmps": 0.040463762815786355,
+          "relativeEnergyJoules": 0.00009504869304085129,
+          "ohmicLossJoules": 0.000025594946574757483,
+          "numericalLossJoules": 0.000004356360943747361,
+          "balanceResidualJoules": -5.593561265484093e-13
+        },
+        {
+          "timeSeconds": 0.004000000000000009,
+          "capacitorVolts": 7.747316133439018,
+          "inductorAmps": -0.02955917391255194,
+          "referenceVolts": 7.747316703821917,
+          "referenceAmps": -0.029559187720925122,
+          "relativeEnergyJoules": 0.00008142596780489613,
+          "ohmicLossJoules": 0.000035688897708584235,
+          "numericalLossJoules": 0.000007885075544443783,
+          "balanceResidualJoules": 5.894207585152458e-11
+        },
+        {
+          "timeSeconds": 0.006000000000000014,
+          "capacitorVolts": 1.7156556863678576,
+          "inductorAmps": -0.010239434368329617,
+          "referenceVolts": 1.7156547061168546,
+          "referenceAmps": -0.010239439561193496,
+          "relativeEnergyJoules": 0.000059176888661605434,
+          "ohmicLossJoules": 0.000055152388744818044,
+          "numericalLossJoules": 0.000010670665655365504,
+          "balanceResidualJoules": 5.693821102097259e-11
+        },
+        {
+          "timeSeconds": 0.00800000000000001,
+          "capacitorVolts": 5.237941030457391,
+          "inductorAmps": 0.030734134060136878,
+          "referenceVolts": 5.237941343221996,
+          "referenceAmps": 0.03073414142224292,
+          "relativeEnergyJoules": 0.000047512429491198914,
+          "ohmicLossJoules": 0.00006469824808784181,
+          "numericalLossJoules": 0.000012789273454110534,
+          "balanceResidualJoules": 4.8966848743912505e-11
+        },
+        {
+          "timeSeconds": 0.009999999999999929,
+          "capacitorVolts": 7.409965079543146,
+          "inductorAmps": -0.014396249165609486,
+          "referenceVolts": 7.409966369693586,
+          "referenceAmps": -0.014396263518922477,
+          "relativeEnergyJoules": 0.000039402257925002604,
+          "ohmicLossJoules": 0.00007107190035727386,
+          "numericalLossJoules": 0.000014525759903070943,
+          "balanceResidualJoules": 8.181465260045234e-11
+        },
+        {
+          "timeSeconds": 0.011999999999999848,
+          "capacitorVolts": 3.052308578848043,
+          "inductorAmps": -0.013661832282269429,
+          "referenceVolts": 3.052307443164197,
+          "referenceAmps": -0.013661843991222427,
+          "relativeEnergyJoules": 0.000028299792425587606,
+          "ohmicLossJoules": 0.00008083577208567504,
+          "numericalLossJoules": 0.00001586435042504579,
+          "balanceResidualJoules": 8.506369157437721e-11
+        },
+        {
+          "timeSeconds": 0.013999999999999766,
+          "capacitorVolts": 4.526895716422293,
+          "inductorAmps": 0.021305603496512775,
+          "referenceVolts": 4.526895539049821,
+          "referenceAmps": 0.02130561391682626,
+          "relativeEnergyJoules": 0.00002381557533322875,
+          "ohmicLossJoules": 0.0000842815321413673,
+          "numericalLossJoules": 0.000016902817720887813,
+          "balanceResidualJoules": 7.480451614787372e-11
+        },
+        {
+          "timeSeconds": 0.015999999999999685,
+          "capacitorVolts": 6.877850071144425,
+          "inductorAmps": -0.004816222936275457,
+          "referenceVolts": 6.877851681362,
+          "referenceAmps": -0.004816233229936127,
+          "relativeEnergyJoules": 0.000018791404617080902,
+          "ohmicLossJoules": 0.00008845653048388453,
+          "numericalLossJoules": 0.000017751973134214723,
+          "balanceResidualJoules": 9.176481984360255e-11
+        },
+        {
+          "timeSeconds": 0.017999999999999603,
+          "capacitorVolts": 4.0004011124677055,
+          "inductorAmps": -0.013242741421279305,
+          "referenceVolts": 4.000400275090171,
+          "referenceAmps": -0.013242757678505624,
+          "relativeEnergyJoules": 0.000013764499697322338,
+          "ohmicLossJoules": 0.00009283984269150236,
+          "numericalLossJoules": 0.000018395559421164827,
+          "balanceResidualJoules": 9.819001047420392e-11
+        },
+        {
+          "timeSeconds": 0.01999999999999952,
+          "capacitorVolts": 4.25291785404962,
+          "inductorAmps": 0.013462876031220369,
+          "referenceVolts": 4.252917226001697,
+          "referenceAmps": 0.013462885060520827,
+          "relativeEnergyJoules": 0.000011853110215589517,
+          "ohmicLossJoules": 0.00009423944728407737,
+          "numericalLossJoules": 0.000018907353929934758,
+          "balanceResidualJoules": 8.857039835710387e-11
+        }
+      ],
+      "issues": []
+    }
+  ]
+}
