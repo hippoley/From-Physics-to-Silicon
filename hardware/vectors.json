@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "unit": "mV",
+  "samples": [
+    0,
+    370,
+    370,
+    370,
+    370,
+    370,
+    220,
+    220,
+    220,
+    220,
+    219,
+    1000,
+    1000,
+    -32768,
+    -32768,
+    -32768,
+    -32768,
+    32767,
+    32767,
+    32767,
+    32767,
+    0,
+    0,
+    0,
+    0
+  ],
+  "expected": [
+    {
+      "index": 0,
+      "sum": 0,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 1,
+      "sum": 370,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 2,
+      "sum": 740,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 3,
+      "sum": 1110,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 4,
+      "sum": 1480,
+      "armed": false,
+      "event": true
+    },
+    {
+      "index": 5,
+      "sum": 1480,
+      "armed": false,
+      "event": false
+    },
+    {
+      "index": 6,
+      "sum": 1330,
+      "armed": false,
+      "event": false
+    },
+    {
+      "index": 7,
+      "sum": 1180,
+      "armed": false,
+      "event": false
+    },
+    {
+      "index": 8,
+      "sum": 1030,
+      "armed": false,
+      "event": false
+    },
+    {
+      "index": 9,
+      "sum": 880,
+      "armed": false,
+      "event": false
+    },
+    {
+      "index": 10,
+      "sum": 879,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 11,
+      "sum": 1659,
+      "armed": false,
+      "event": true
+    },
+    {
+      "index": 12,
+      "sum": 2439,
+      "armed": false,
+      "event": false
+    },
+    {
+      "index": 13,
+      "sum": -30549,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 14,
+      "sum": -63536,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 15,
+      "sum": -97304,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 16,
+      "sum": -131072,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 17,
+      "sum": -65537,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 18,
+      "sum": -2,
+      "armed": true,
+      "event": false
+    },
+    {
+      "index": 19,
+      "sum": 65533,
+      "armed": false,
+      "event": true
+    },
+    {
+      "index": 20,
+      "sum": 131068,
+      "armed": false,
+      "event": false
+    },
+    {
+      "index": 21,
+      "sum": 98301,
+      "armed": false,
+      "event": false
+    },
+    {
+      "index": 22,
+      "sum": 65534,
+      "armed": false,
+      "event": false
+    },
+    {
+      "index": 23,
+      "sum": 32767,
+      "armed": false,
+      "event": false
+    },
+    {
+      "index": 24,
+      "sum": 0,
+      "armed": true,
+      "event": false
+    }
+  ]
+}
