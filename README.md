@@ -2,7 +2,9 @@
 
 **Don't memorize electronics. Discover it.**
 
-从电场到芯片：用可操作的实验、数学推导和反例重建电子工程直觉。
+从零基础到独立发明电子系统，再到可验证的芯片设计。以真实创造任务驱动必要的物理、数学、电路、计算与制造知识，而非复制学科目录。
+
+**[Invention-first charter / 创造能力纲领](VISION.md)** — our goal is independent design and transfer, not course completion. The existing labs are foundations; the full invention-to-silicon route and learner advantage are not yet demonstrated.
 
 [Start the labs / 开始实验](index.html) · [Deep dive: power integrity / 深入第一章](chapters/01-energy.html) · [Read the textbook / 阅读教材](chapters/01-energy.md)
 
@@ -118,7 +120,7 @@ Open `index.html` locally. To publish: Settings → Pages → Build and deployme
 
 Original educational content, not a reproduction of CODE or an industrial process simulator. Chinese lessons with English section labels; full English translation is not yet included.
 
-Next: SPICE validation, gate-level CPU, PDK-backed layout, Fourier optics, inverse lithography and English translations.
+Next: invention mission 01 (weak noisy event detection with withheld tests), independent design assessment, RTL implementation of a selected useful function, PDK-backed layout, lithography models and an eligible fabrication/test route. Existing solver validation remains infrastructure rather than the curriculum itself.
 
 ## Further reading
 
