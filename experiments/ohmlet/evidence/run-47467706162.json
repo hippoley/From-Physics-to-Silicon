@@ -1,0 +1,21 @@
+{
+  "upstreamRevision": "02a5a72183d1630ff3d52a122414f44feb47fcce",
+  "fixture": "First LED - 5 V / 330 ohm",
+  "timeSeconds": 0.05,
+  "voltageAcrossResistor": 3.201470262808494,
+  "voltageAcrossLed": 1.798432722891119,
+  "terminalVoltage": 4.999902985699613,
+  "currentAmps": 0.009701425038813619,
+  "idealTeachingCurrentAmps": 0.00909090909090909,
+  "differenceAmps": 0.0006105159479045282,
+  "led": {
+    "pinVoltages": {
+      "anode": 1.798432722891119,
+      "cathode": 0
+    },
+    "current": 0.00970142324038093,
+    "power": 0.017447357014117457,
+    "ledBrightness": 0.970142324038093,
+    "burned": false
+  }
+}
