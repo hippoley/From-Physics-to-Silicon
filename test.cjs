@@ -28,3 +28,5 @@ require('./challenges/catalog.test.cjs');
 require('./scripts/check-evidence.test.cjs');
 
 require('./experiments/layer-check.test.cjs');
+
+require('./labs/invention.test.cjs');
