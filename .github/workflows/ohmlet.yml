@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'experiments/ohmlet/**'
+      - 'experiments/ohmlet/interop.test.ts'
+      - 'experiments/ohmlet/first-led.json'
       - '.github/workflows/ohmlet.yml'
 permissions:
   contents: read
@@ -40,5 +41,5 @@ jobs:
         if: always()
         with:
           name: ohmlet-measurement
-          path: ohmlet-report.json
+          path: ohmlet-report*.json
           if-no-files-found: warn
