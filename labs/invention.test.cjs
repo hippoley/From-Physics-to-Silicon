@@ -14,3 +14,5 @@ let solution=null;for(let w=2;w<=40&&!solution;w++)for(let t=25;t<=55&&!solution
 assert.ok(solution,'mission must have a feasible design');console.log('PASS: causal detector, event matching, invalid parameters and feasible four-trace design',solution);
 
 assert.deepEqual(I.detect([0,1,.45,.2,1],1,.5,.1).armedTrace,[1,0,0,1,0]);
+
+const step=I.detect([1,1,1,1],2,.5,.1,'rc').filtered;step.forEach((v,i)=>assert.ok(Math.abs(v-(1-Math.exp(-(i+1)/2)))<1e-12));assert.throws(()=>I.detect([1],2,.5,.1,'unknown'));
