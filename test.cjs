@@ -32,3 +32,5 @@ require('./experiments/layer-check.test.cjs');
 require('./labs/invention.test.cjs');
 
 require('./hardware/detector.test.cjs');
+
+require('./labs/fifo.test.cjs');
