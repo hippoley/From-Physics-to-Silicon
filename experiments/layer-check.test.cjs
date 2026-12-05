@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),{assess}=require('./layer-check.cjs');
+const rc=require('./ohmlet/evidence/rc-47470228607.json');
+const spec={revision:rc.upstreamRevision,checks:rc.runs.flatMap((run,i)=>run.points.map((p,j)=>({id:'rc-'+i+'-'+j,layer:'numerical',unit:'V',target:p.backwardEulerVolts,tolerance:.002})))};
+const record={revision:rc.upstreamRevision,observations:rc.runs.flatMap((run,i)=>run.points.map((p,j)=>({id:'rc-'+i+'-'+j,unit:'V',value:p.actualVolts})))};
+let result=assess(spec,record);assert.equal(result.numerical.status,'PASS');for(const l of ['topology','placement','fidelity'])assert.equal(result[l].status,'UNRESOLVED');
+const mutate=fn=>{const x=structuredClone(record);fn(x);return x};
+assert.equal(assess(spec,mutate(x=>x.observations.pop())).numerical.status,'UNRESOLVED');
+assert.equal(assess(spec,mutate(x=>x.revision='different')).numerical.status,'UNRESOLVED');
+assert.equal(assess(spec,mutate(x=>x.observations[0].unit='mV')).numerical.status,'FAIL');
+assert.equal(assess(spec,mutate(x=>x.observations[0].value+=1)).numerical.status,'FAIL');
+assert.throws(()=>assess(spec,mutate(x=>x.observations.push(x.observations[0]))));
+assert.throws(()=>assess(spec,mutate(x=>x.observations[0].id='unknown')));
+console.log('PASS: 30 recorded RC observations and negative layer assessment cases');
