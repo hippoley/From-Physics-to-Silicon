@@ -17,3 +17,7 @@ No asynchronous clock crossing, physical network interface or timing closure is 
 
 ## Elastic mode / 弹性模式
 ELASTIC=1 permits input when full if an output transfers on that edge; no empty bypass. The producer must hold pending data during stalls. The combinational ready path can affect timing closure. / 满时若同拍读出则允许写入，空时仍不直通。发送端在阻塞时保持数据；组合反压路径可能影响时序。
+
+## Comparative evidence / 架构比较证据
+Run `node hardware/fifo-bench.cjs` for deterministic continuous, periodic and burst consumer schedules, with the same 256-byte sequence and a producer that retains pending bytes until accepted. It checks order, conservation and completion, and reports cycles, blocked attempts, peak occupancy and mean residence time. / 对连续、周期与突发消费负载进行统一序列验证，统计周期、阻塞、峰值占用、平均驻留时间。行为模型指标不是物理时序。
+CI also records generic cell type histograms and structural combinational reachability from OUT_READY to IN_READY for both netlists. This is not static timing analysis. / CI记录门类型及组合路径可达性，不等于静态时序分析。
