@@ -108,4 +108,47 @@ describe('external educational fixture', () => {
   expect(runs[2].peakErrorVolts).toBeLessThan(runs[1].peakErrorVolts)
   console.log('RC_CONVERGENCE '+JSON.stringify(runs))
  })
+ it('separates physical resistance loss from backward Euler damping in series RLC', () => {
+  const input=JSON.parse(readFileSync(process.env.FIXTURE_PATH!, 'utf8'))
+  input.name='Series RLC step response'
+  const R=10, Rs=.01, L=.1, C=1e-5, Vs=5
+  input.components.find((c:any)=>c.id==='R1').params.resistance=R
+  const cap=input.components.find((c:any)=>c.id==='D1')
+  cap.id='C1';cap.type='capacitor';cap.params={capacitance:C}
+  cap.holes=['b20','b25']
+  input.components.push({id:'L1',type:'inductor',params:{inductance:L},holes:['a15','a20']})
+  input.wires.find((w:any)=>w.id==='w2').to='c25'
+  const checked=validateLayout(input)
+  expect(checked.ok,JSON.stringify(checked.errors)).toBe(true)
+  if(!checked.layout)throw new Error('Missing RLC layout')
+  const runs=[]
+  for(const dt of [.0002,.0001,.00002]){
+   const sim=new SimEngine(checked.layout),points=[]
+   let prevV=0,prevI=0,refV=0,refI=0,ohmic=0,numeric=0,maxResidual=0
+   const initialEnergy=.5*C*Vs*Vs
+   for(let n=1;n<=Math.round(.02/dt);n++){
+    sim.step(dt)
+    const t=sim.telemetry(),v=sim.netVoltage('b20')-sim.netVoltage('b25'),i=t.components.L1?.current ?? NaN
+    expect([v,i,t.time].every(Number.isFinite)).toBe(true)
+    const nextI=(refI+dt/L*(Vs-refV))/(1+dt/L*(R+Rs)+dt*dt/(L*C))
+    refV+=dt/C*nextI;refI=nextI
+    expect(Math.abs(v-refV)).toBeLessThan(.002)
+    expect(Math.abs(i-refI)).toBeLessThan(.00002)
+    ohmic+=dt*(R+Rs)*i*i
+    numeric+=.5*C*(v-prevV)**2+.5*L*(i-prevI)**2
+    const energy=.5*C*(v-Vs)**2+.5*L*i*i
+    const residual=initialEnergy-energy-ohmic-numeric
+    maxResidual=Math.max(maxResidual,Math.abs(residual))
+    prevV=v;prevI=i
+    if(n%Math.round(.002/dt)===0)points.push({timeSeconds:t.time,capacitorVolts:v,inductorAmps:i,referenceVolts:refV,referenceAmps:refI,relativeEnergyJoules:energy,ohmicLossJoules:ohmic,numericalLossJoules:numeric,balanceResidualJoules:residual})
+   }
+   runs.push({dtSeconds:dt,initialEnergyJoules:initialEnergy,ohmicLossJoules:ohmic,numericalLossJoules:numeric,maxBalanceResidualJoules:maxResidual,points,issues:sim.telemetry().issues})
+   writeFileSync(process.env.REPORT_PATH!+'.rlc.json',JSON.stringify({upstreamRevision:process.env.UPSTREAM_REVISION,sourceVolts:Vs,resistanceOhms:R,sourceResistanceOhms:Rs,inductanceHenries:L,capacitanceFarads:C,runs},null,2))
+   expect(maxResidual).toBeLessThan(1e-7)
+   expect(sim.telemetry().issues.filter(x=>/singular|converge|numerical error/i.test(x.message))).toHaveLength(0)
+  }
+  expect(runs[1].numericalLossJoules).toBeLessThan(runs[0].numericalLossJoules)
+  expect(runs[2].numericalLossJoules).toBeLessThan(runs[1].numericalLossJoules)
+  console.log('RLC_ENERGY '+JSON.stringify(runs))
+ })
 })
