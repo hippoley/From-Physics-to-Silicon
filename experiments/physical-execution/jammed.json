@@ -1,0 +1,24 @@
+{
+  "command": {
+    "id": "c1",
+    "device": "window1",
+    "issuedMs": 100,
+    "deadlineMs": 200,
+    "targetDeg": 35,
+    "toleranceDeg": 1
+  },
+  "ack": {
+    "commandId": "c1",
+    "device": "window1",
+    "atMs": 110,
+    "accepted": true
+  },
+  "observations": [
+    {
+      "device": "window1",
+      "source": "position-sensor",
+      "atMs": 200,
+      "angleDeg": 0
+    }
+  ]
+}
