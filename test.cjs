@@ -40,3 +40,5 @@ require('./labs/pipeline.test.cjs');
 require('./labs/arbiter.test.cjs');
 
 require('./labs/frame.test.cjs');
+
+require('./labs/frame-guard.test.cjs');
