@@ -38,3 +38,5 @@ require('./labs/fifo.test.cjs');
 require('./labs/pipeline.test.cjs');
 
 require('./labs/arbiter.test.cjs');
+
+require('./labs/frame.test.cjs');

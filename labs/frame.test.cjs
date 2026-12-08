@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),{arbiter}=require('./arbiter.js');
+const a=arbiter(true),tick=(valid,last,ready=true)=>a.tick({valid,last,ready,data:[11,22]});
+assert.equal(tick([true,true],[false,true]).selected,0);
+let r=tick([false,true],[false,true]);assert.equal(r.outValid,false);assert.deepEqual(r.inReady,[false,false]);assert.equal(r.lock,0);
+r=tick([true,true],[true,true],false);assert.equal(r.outLast,true);assert.equal(r.lock,0);
+r=tick([true,true],[true,true]);assert.equal(r.selected,0);assert.equal(r.lock,null);
+assert.equal(tick([true,true],[true,true]).selected,1);
+a.reset();assert.equal(tick([true,true],[true,true]).selected,0);
+console.log('PASS: frame ownership across gaps and stalls, LAST handshake, reset');

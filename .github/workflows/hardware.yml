@@ -31,6 +31,7 @@ jobs:
       - run: node hardware/fifo-compare.cjs
       - run: node hardware/chain-compare.cjs
       - run: node hardware/arbiter-compare.cjs
+      - run: node hardware/frame-compare.cjs
       - run: |
           mkdir -p hardware-evidence
           yosys -Q -T -p 'read_verilog -sv hardware/detector.sv; hierarchy -check -top detector; synth -top detector; check -assert; stat; write_json hardware-evidence/detector-netlist.json' | tee hardware-evidence/synthesis.log
@@ -40,6 +41,7 @@ jobs:
           node hardware/fifo-netlist.cjs hardware-evidence/fifo-netlist.json hardware-evidence/fifo-elastic-netlist.json hardware-evidence/fifo-netlist-comparison.json
           yosys -Q -T -p 'read_verilog -sv hardware/fifo.sv hardware/fifo-chain.sv; hierarchy -check -top fifo_chain; synth -flatten -top fifo_chain; check -assert; stat; write_json hardware-evidence/chain-netlist.json' | tee hardware-evidence/chain-synthesis.log
           yosys -Q -T -p 'read_verilog -sv hardware/arbiter2.sv; hierarchy -check -top arbiter2; synth -top arbiter2; check -assert; stat; write_json hardware-evidence/arbiter-netlist.json' | tee hardware-evidence/arbiter-synthesis.log
+          yosys -Q -T -p 'read_verilog -sv hardware/arbiter2.sv; chparam -set FRAME_MODE 1 arbiter2; hierarchy -check -top arbiter2; synth -top arbiter2; check -assert; stat; write_json hardware-evidence/frame-arbiter-netlist.json' | tee hardware-evidence/frame-arbiter-synthesis.log
         shell: bash
       - uses: actions/upload-artifact@v4
         with:

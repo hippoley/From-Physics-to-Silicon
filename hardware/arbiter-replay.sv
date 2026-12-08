@@ -2,6 +2,7 @@ module arbiter_replay;
  reg clk=0,reset=1,out_ready=0;
  reg [1:0] in_valid=0;reg [7:0] data0=0,data1=0;
  wire [1:0] in_ready;wire out_valid,selected;wire [7:0] out_data;
+ wire out_last;wire [1:0] in_last=2'b11;
  arbiter2 dut(.*);always #5 clk=~clk;
  integer fd,rc,v0,v1,d0,d1,ready;
  initial begin

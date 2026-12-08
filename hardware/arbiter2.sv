@@ -1,5 +1,6 @@
-module arbiter2(input wire clk,reset,input wire [1:0] in_valid,input wire [7:0] data0,data1,input wire out_ready,output reg [1:0] in_ready,output reg out_valid,output reg [7:0] out_data,output reg selected);
+module arbiter2 #(parameter FRAME_MODE=0)(input wire clk,reset,input wire [1:0] in_valid,input wire [7:0] data0,data1,input wire out_ready,output reg [1:0] in_ready,output reg out_valid,output reg [7:0] out_data,output reg selected,input wire [1:0] in_last,output wire out_last);
  reg turn,locked,held;
+ assign out_last=out_valid&&in_last[selected];
  always @* begin
  selected=locked?held:(in_valid[turn]?turn:~turn);
  out_valid=in_valid[selected];
@@ -9,7 +10,7 @@ module arbiter2(input wire clk,reset,input wire [1:0] in_valid,input wire [7:0] 
  end
  always @(posedge clk)begin
  if(reset)begin turn<=0;locked<=0;held<=0;end
- else if(out_valid&&out_ready)begin turn<=~selected;locked<=0;end
+ else if(out_valid&&out_ready&&(!FRAME_MODE||out_last))begin turn<=~selected;locked<=0;end
  else if(out_valid)begin locked<=1;held<=selected;end
  end
 endmodule
