@@ -145,6 +145,39 @@ Original educational content, not a reproduction of CODE or an industrial proces
 
 Next: invention mission 01 (weak noisy event detection with withheld tests), independent design assessment, RTL implementation of a selected useful function, PDK-backed layout, lithography models and an eligible fabrication/test route. Existing solver validation remains infrastructure rather than the curriculum itself.
 
+## Research frontier / 研究前沿：从硅到可信物理执行
+
+**Research question / 研究问题：** Where should an AI-generated policy execute, and how can its physical effects be independently verified? AI 生成的策略应该在哪一层执行，如何独立验证其物理效果？
+
+The working hypothesis is a separation between an AI control plane (intent, policy generation, exception handling) and a constrained physical execution plane (authorization, fresh state checks, scheduling, actuation and independent observation). This is a research hypothesis, not an established new industry category or a demonstrated product.
+
+| Layer / 层级 | Candidate / 候选 | Decision criterion / 选择依据 |
+|---|---|---|
+| Semantic planning / 语义规划 | LLM | Ambiguity and policy generation |
+| Flexible execution / 灵活执行 | CPU | Complexity and maintainability |
+| Packet-path processing / 数据路径处理 | eBPF / XDP | Measured software-path overhead |
+| Local control / 本地控制 | MCU / ESP32 | Cost, power and deadlines |
+| Parallel deterministic logic / 确定性并行逻辑 | FPGA | Demonstrated timing or throughput gap |
+
+### Three falsifiable experiments / 三个可证伪实验
+
+| Experiment | Baseline and intervention | Evidence and rejection criterion |
+|---|---|---|
+| Task placement / 计算卸载 | Same workload on CPU, MCU and FPGA where feasible | Compare end-to-end p50/p99 latency, jitter, energy and implementation cost; reject FPGA if it provides no relevant benefit |
+| Independent execution verification / 独立执行验证 | Command acknowledgement versus separate physical sensor observation | Inject stale state, duplicate commands, actuator faults and missing feedback; reject the verifier if it reports confirmed success without sufficient evidence |
+| Bounded autonomy / 有界自治 | Model-per-decision versus local policy with exception escalation | Measure model calls, deadline misses, control quality and offline operation; reject the local policy if reduced calls compromise agreed constraints |
+
+A ventilation controller is a candidate testbed: CO₂ observations, window position, policy expiry and physical feedback. Use a simulator or isolated bench first; enforce device-specific limits and manual override. A missing or contradictory observation must yield UNKNOWN rather than confirmed success.
+
+### Evidence and adoption / 证据与外部采用
+
+- Publish portable input traces, fault cases, expected outcomes, measurement units and versioned execution contracts before claiming generality.
+- Distinguish analytical models, software tests, RTL simulation, synthesis, measured hardware and independent reproduction.
+- Treat third-party reproduction, integration and counterexamples as stronger evidence than repository activity or stars.
+- Reuse existing infrastructure: [P4](https://p4.org/), [AF_XDP](https://docs.kernel.org/networking/af_xdp.html), [OPC Foundation](https://opcfoundation.org/). These are related technologies, not evidence of novelty or adoption.
+
+**Status / 状态:** proposed research track only. No new hardware benchmark, cross-platform conformance result, or third-party adoption is claimed. The existing invention-first labs remain the foundation. The next deliverable is a reproducible, fault-injected execution trace and independent outcome checker, not another framework.
+
 ## Further reading / 延伸阅读
 
 - [CODE interactive companion](https://codehiddenlanguage.com/)
