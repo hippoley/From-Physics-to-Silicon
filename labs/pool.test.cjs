@@ -27,3 +27,31 @@ for(const mode of ['shared','partitioned'])for(const capacity of [2,4,8,16]){
  p.reset();assert.equal(p.snapshot().free.length,capacity);
 }
 console.log('PASS pool: equal capacity, dynamic allocation, oldest eligible, 16000 reference cycles');
+
+for(const capacity of [2,4,8,16])for(let reserve=0;reserve<=capacity/2;reserve++){
+ const p=pool(capacity,'reserved',reserve),q=[[],[]];let serial=0,seed=43,pending=null,admitted=0;
+ for(let t=0;t<1000;t++){
+ seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+ if(!pending&&(seed&256))pending={dest:(seed>>>9)&1,data:serial++%256};
+ const ready=[!!(seed&1024),!!(seed&2048)],d=pending?.dest??0;
+ // Independent count-based admission oracle, evaluated before dequeue.
+ const canPush=capacity-q[0].length-q[1].length>Math.max(0,reserve-q[1-d].length);
+ const eligible=q.map((v,j)=>ready[j]?v[0]:undefined).filter(Boolean).sort((a,b)=>a.seq-b.seq);
+ const expected=eligible[0]??null;
+ const x=p.tick({valid:!!pending,...(pending??{}),ready});
+ assert.equal(x.push,!!pending&&canPush);assert.equal(x.pop,!!expected);assert.deepEqual(x.output,expected);
+ if(expected)q[expected.dest].shift();
+ if(x.push){q[d].push({...pending,seq:admitted++});pending=null}
+ const after=x.after;
+ assert.equal(new Set([...after.free,...after.queues.flat()]).size,capacity);
+ assert.equal(after.free.length+after.queues.flat().length,capacity);
+ for(let j=0;j<2;j++){assert.deepEqual(after.queues[j].map(i=>after.slots[i]),q[j]);assert.ok(after.free.length>=Math.max(0,reserve-q[j].length))}
+ }
+}
+const protectedPool=pool(4,'reserved',1);
+for(let i=0;i<3;i++)assert.equal(protectedPool.tick({valid:true,dest:0,data:i}).push,true);
+assert.equal(protectedPool.tick({valid:true,dest:0,data:3}).push,false);
+assert.equal(protectedPool.tick({valid:true,dest:1,data:9}).push,true);
+assert.equal(protectedPool.tick({ready:[false,true]}).output.data,9);
+assert.throws(()=>pool(4,'reserved',3));
+console.log('PASS reserved pool: 19000 reference cycles, minimum entitlement, no eviction');
