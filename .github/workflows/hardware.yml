@@ -7,6 +7,7 @@ on:
       - 'labs/pipeline.js'
       - 'labs/arbiter.js'
       - 'labs/frame-guard.js'
+      - 'labs/switch2.js'
       - '.github/workflows/hardware.yml'
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - 'labs/pipeline.js'
       - 'labs/arbiter.js'
       - 'labs/frame-guard.js'
+      - 'labs/switch2.js'
       - '.github/workflows/hardware.yml'
   workflow_dispatch:
 jobs:
@@ -35,6 +37,7 @@ jobs:
       - run: node hardware/arbiter-compare.cjs
       - run: node hardware/frame-compare.cjs
       - run: node hardware/guard-compare.cjs
+      - run: node hardware/switch-compare.cjs
       - run: |
           mkdir -p hardware-evidence
           yosys -Q -T -p 'read_verilog -sv hardware/detector.sv; hierarchy -check -top detector; synth -top detector; check -assert; stat; write_json hardware-evidence/detector-netlist.json' | tee hardware-evidence/synthesis.log
@@ -46,6 +49,7 @@ jobs:
           yosys -Q -T -p 'read_verilog -sv hardware/arbiter2.sv; hierarchy -check -top arbiter2; synth -top arbiter2; check -assert; stat; write_json hardware-evidence/arbiter-netlist.json' | tee hardware-evidence/arbiter-synthesis.log
           yosys -Q -T -p 'read_verilog -sv hardware/arbiter2.sv; chparam -set FRAME_MODE 1 arbiter2; hierarchy -check -top arbiter2; synth -top arbiter2; check -assert; stat; write_json hardware-evidence/frame-arbiter-netlist.json' | tee hardware-evidence/frame-arbiter-synthesis.log
           yosys -Q -T -p 'read_verilog -sv hardware/frame-guard.sv; hierarchy -check -top frame_guard; synth -top frame_guard; check -assert; stat; write_json hardware-evidence/frame-guard-netlist.json' | tee hardware-evidence/frame-guard-synthesis.log
+          yosys -Q -T -p 'read_verilog -sv hardware/frame-guard.sv hardware/arbiter2.sv hardware/switch2.sv; hierarchy -check -top switch2; synth -flatten -top switch2; check -assert; stat; write_json hardware-evidence/switch-netlist.json' | tee hardware-evidence/switch-synthesis.log
         shell: bash
       - uses: actions/upload-artifact@v4
         with:

@@ -42,3 +42,5 @@ require('./labs/arbiter.test.cjs');
 require('./labs/frame.test.cjs');
 
 require('./labs/frame-guard.test.cjs');
+
+require('./labs/switch2.test.cjs');
